@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fertility and Income, 2004–2024 · Hanzi Liao</title>
+  <meta name="description" content="Total fertility rate in 42 major economies from 2004 to 2024, grouped by World Bank income level. Interactive charts and data table.">
+  <meta name="author" content="Hanzi Liao">
+  <meta property="og:title" content="Fertility and income, 2004–2024">
+  <meta property="og:description" content="Twenty years of fertility decline across low-, middle- and high-income countries.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --text: #1c2229;
+      --muted: #5d6671;
+      --rule: #e4e0d6;
+      --accent: #1d4877;
+      --accent-soft: #e8edf4;
+      --grid: #ebe7de;
+      --axis: #c9c3b5;
+      --wash: rgba(29, 72, 119, .06);
+      --tip-bg: #ffffff;
+      --tip-border: rgba(28, 34, 41, .12);
+      /* Income level is ordinal: one blue hue, light (low income) to dark (high income).
+         Validated as an ordinal ramp against #fbfaf7. */
+      --g-L: #86b6ef;
+      --g-LM: #3987e5;
+      --g-UM: #1c5cab;
+      --g-H: #0d366b;
+      --serif: "Source Serif 4", "Source Serif Pro", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #13161b;
+        --text: #e5e3de;
+        --muted: #a0a8b1;
+        --rule: #2a2f37;
+        --accent: #93b6df;
+        --accent-soft: #1d2735;
+        --grid: #22272e;
+        --axis: #3a414b;
+        --wash: rgba(147, 182, 223, .08);
+        --tip-bg: #1c2027;
+        --tip-border: rgba(255, 255, 255, .12);
+        /* Dark steps of the same ramp, validated against #13161b; high income is the most prominent. */
+        --g-L: #256abf;
+        --g-LM: #3987e5;
+        --g-UM: #6da7ec;
+        --g-H: #b7d3f6;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #13161b;
+      --text: #e5e3de;
+      --muted: #a0a8b1;
+      --rule: #2a2f37;
+      --accent: #93b6df;
+      --accent-soft: #1d2735;
+      --grid: #22272e;
+      --axis: #3a414b;
+      --wash: rgba(147, 182, 223, .08);
+      --tip-bg: #1c2027;
+      --tip-border: rgba(255, 255, 255, .12);
+      --g-L: #256abf;
+      --g-LM: #3987e5;
+      --g-UM: #6da7ec;
+      --g-H: #b7d3f6;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--serif);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--rule);
+    }
+    a:hover { text-decoration-color: currentColor; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .page { max-width: 1000px; margin: 0 auto; padding: 0 32px 48px; }
+
+    .crumb {
+      padding: 28px 0 0;
+      font-family: var(--sans);
+      font-size: .85rem;
+      color: var(--muted);
+    }
+    .crumb a { text-decoration: none; }
+    .crumb a:hover { text-decoration: underline; }
+
+    header { margin: 28px 0 28px; max-width: 760px; }
+    h1 {
+      margin: 0 0 .6rem;
+      font-size: 2.1rem;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -.01em;
+    }
+    .nw { white-space: nowrap; }
+    .dek { margin: 0; color: var(--muted); font-size: 1.08rem; }
+
+    /* ---------- Stat tiles ---------- */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 28px;
+      font-family: var(--sans);
+    }
+    .tile {
+      padding: 14px 16px 14px;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+    }
+    .tile .lab { display: flex; align-items: center; gap: 8px; font-size: .84rem; color: var(--muted); }
+    .tile .val { margin-top: 4px; font-size: 1.9rem; font-weight: 600; line-height: 1.15; }
+    .tile .val small { font-size: .8rem; font-weight: 400; color: var(--muted); margin-left: 4px; }
+    .tile .delta { margin-top: 2px; font-size: .84rem; color: var(--muted); }
+    .key { flex: none; display: inline-block; width: 14px; height: 0; border-top: 3px solid; border-radius: 2px; }
+    .key.c-L { border-color: var(--g-L); }
+    .key.c-LM { border-color: var(--g-LM); }
+    .key.c-UM { border-color: var(--g-UM); }
+    .key.c-H { border-color: var(--g-H); }
+
+    .points { margin: 0 0 32px; padding-left: 1.15rem; max-width: 760px; }
+    .points li { margin: .3rem 0; }
+    .points li::marker { color: var(--muted); }
+
+    /* ---------- Controls (one row, scopes every chart below) ---------- */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 24px;
+      padding: 12px 0;
+      margin: 0 0 8px;
+      background: var(--bg);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--sans);
+      font-size: .88rem;
+      color: var(--muted);
+    }
+    .controls label, .controls .seg { display: flex; align-items: center; gap: 8px; }
+    select, .seg button {
+      font: inherit;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--axis);
+      border-radius: 6px;
+      padding: 5px 8px;
+    }
+    select { min-width: 12rem; }
+    .seg .btns { display: inline-flex; }
+    .seg button { cursor: pointer; border-radius: 0; padding: 5px 12px; }
+    .seg button:first-child { border-radius: 6px 0 0 6px; }
+    .seg button + button { border-left: 0; border-radius: 0 6px 6px 0; }
+    .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .clear { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
+    .clear[hidden] { display: none; }
+
+    /* ---------- Figures ---------- */
+    figure { margin: 36px 0 0; }
+    figcaption h2, .sec h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    figcaption p { margin: .2rem 0 0; font-family: var(--sans); font-size: .88rem; color: var(--muted); }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      margin: 14px 0 6px;
+      padding: 0;
+      list-style: none;
+      font-family: var(--sans);
+      font-size: .84rem;
+      color: var(--muted);
+    }
+    .legend li { display: flex; align-items: center; gap: 7px; }
+    .legend svg { overflow: visible; }
+    .chart { position: relative; width: 100%; }
+    .chart svg { display: block; overflow: visible; }
+
+    .multiples {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px 40px;
+      margin-top: 16px;
+    }
+    .panel h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 4px;
+      font-family: var(--sans);
+      font-size: .92rem;
+      font-weight: 600;
+    }
+    .panel h3 span { font-weight: 400; color: var(--muted); }
+
+    /* SVG marks */
+    .viz text { font-family: var(--sans); fill: var(--muted); font-size: 12px; }
+    .viz .tick { font-variant-numeric: tabular-nums; }
+    .viz .grid { stroke: var(--grid); stroke-width: 1; }
+    .viz .axis { stroke: var(--axis); stroke-width: 1; }
+    .viz .ref { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; opacity: .7; }
+    .viz .ref-label { font-size: 11px; }
+    .viz .lab { fill: var(--text); }
+    .viz .lab .v { font-weight: 600; }
+    .viz .lab .n { fill: var(--muted); }
+    .viz .leader { fill: none; stroke: var(--axis); stroke-width: 1; }
+    .viz .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .viz .cl { fill: none; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; opacity: .9; transition: opacity .12s; }
+    .viz.has-focus .cl { opacity: .2; }
+    .viz.has-focus .cl.on { opacity: 1; stroke-width: 2.5; }
+    .viz .dot { stroke: var(--bg); stroke-width: 2; }
+    .viz .ring { fill: var(--bg); stroke-width: 2; }
+    .viz .db { stroke-width: 2; opacity: .45; }
+    .viz .hair { stroke: var(--muted); stroke-width: 1; opacity: .6; }
+    .viz .hit { fill: transparent; }
+    .viz .row-bg { fill: transparent; }
+    .viz .row:hover .row-bg, .viz .row:focus .row-bg { fill: var(--wash); }
+    .viz .row.sel .row-bg { fill: var(--accent-soft); }
+    .viz .row { cursor: pointer; outline: none; }
+    .viz .row:focus-visible .row-bg { stroke: var(--accent); stroke-width: 1.5; }
+    .viz .row .name { fill: var(--text); font-size: 13px; }
+    .viz .row.sel .name { font-weight: 600; }
+    .viz .row .chg { font-variant-numeric: tabular-nums; }
+    .viz .ghead { fill: var(--text); font-weight: 600; font-size: 12.5px; }
+    .viz .s-L { stroke: var(--g-L); }   .viz .f-L { fill: var(--g-L); }
+    .viz .s-LM { stroke: var(--g-LM); } .viz .f-LM { fill: var(--g-LM); }
+    .viz .s-UM { stroke: var(--g-UM); } .viz .f-UM { fill: var(--g-UM); }
+    .viz .s-H { stroke: var(--g-H); }   .viz .f-H { fill: var(--g-H); }
+    svg.viz:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+
+    /* ---------- Tooltip ---------- */
+    .tip {
+      position: fixed;
+      z-index: 20;
+      pointer-events: none;
+      min-width: 150px;
+      max-width: 260px;
+      padding: 8px 10px;
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-border);
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+      font-family: var(--sans);
+      font-size: .8rem;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .tip[hidden] { display: none; }
+    .tip .hd { margin-bottom: 5px; color: var(--muted); }
+    .tip .hd strong { color: var(--text); font-weight: 600; }
+    .tip .r { display: grid; grid-template-columns: auto auto 1fr; align-items: center; column-gap: 8px; margin: 2px 0; }
+    .tip .r.nokey { grid-template-columns: auto 1fr; }
+    .tip .r b { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .tip .r span { color: var(--muted); }
+
+    /* ---------- Table & notes ---------- */
+    .sec { margin-top: 44px; }
+    details { margin-top: 10px; font-family: var(--sans); font-size: .9rem; }
+    summary { cursor: pointer; color: var(--accent); }
+    .tablewrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+    thead th { font-weight: 600; color: var(--muted); font-size: .82rem; }
+    tbody th { font-weight: 400; }
+    th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    th[aria-sort] button { color: var(--text); }
+    th[aria-sort="ascending"] button::after { content: " \2191"; }
+    th[aria-sort="descending"] button::after { content: " \2193"; }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: var(--wash); }
+    tbody tr.sel { background: var(--accent-soft); font-weight: 600; }
+    td .g { display: inline-flex; align-items: center; gap: 7px; }
+    .download { display: inline-block; margin-top: 12px; }
+
+    .notes { max-width: 760px; }
+    .notes ul { margin: .8rem 0 0; padding-left: 1.15rem; font-size: .98rem; }
+    .notes li { margin: .45rem 0; }
+    .notes li::marker { color: var(--muted); }
+    code { font-size: .88em; }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--sans);
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .page { padding: 0 16px 40px; }
+      h1 { font-size: 1.7rem; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .multiples { grid-template-columns: minmax(0, 1fr); }
+      select { min-width: 0; max-width: 11rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .viz .cl { transition: none; }
+    }
+    @media print {
+      .controls { position: static; }
+      .tip { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="../">Hanzi Liao</a> &nbsp;/&nbsp; Data visualization</nav>
+
+    <header>
+      <h1>Fertility and income, <span class="nw">2004–2024</span></h1>
+      <p class="dek">
+        Total fertility rate, in births per woman, for 42 major economies grouped by World Bank income level.
+        Over twenty years fertility fell at every level of income, and middle-income countries have
+        now dropped below rich ones.
+      </p>
+    </header>
+
+    <section class="kpis" id="kpis" aria-label="Average fertility rate by income group in 2024"></section>
+
+    <ul class="points">
+      <li>The low-income average fell from <strong>6.29</strong> to <strong>4.69</strong> births per woman, the largest drop of any group.</li>
+      <li>The upper-middle-income average slipped below the high-income average in 2020. By 2024 it was <strong>1.34</strong> against <strong>1.45</strong>, mostly because of China (1.60 in 2004, 1.01 in 2024).</li>
+      <li><strong>23 of 42</strong> countries were below the replacement level of 2.1 in 2024, up from 16 in 2004. They include three lower-middle-income countries: India, the Philippines and Vietnam.</li>
+    </ul>
+
+    <div class="controls" role="group" aria-label="Chart controls">
+      <label for="sel">Highlight a country
+        <select id="sel"><option value="">None</option></select>
+      </label>
+      <button type="button" class="clear" id="clear" hidden>Clear</button>
+      <div class="seg" role="group" aria-labelledby="seg-lab">
+        <span id="seg-lab">Country panels y-axis</span>
+        <span class="btns">
+          <button type="button" data-scale="shared" aria-pressed="true">Shared</button>
+          <button type="button" data-scale="fitted" aria-pressed="false">Fitted</button>
+        </span>
+      </div>
+    </div>
+
+    <figure id="fig-trend">
+      <figcaption>
+        <h2>Average fertility by income group</h2>
+        <p>Population-weighted average of the countries shown, births per woman</p>
+      </figcaption>
+      <ul class="legend" id="legend-trend"></ul>
+      <div class="chart" id="trend"></div>
+    </figure>
+
+    <figure id="fig-multiples">
+      <figcaption>
+        <h2>Every country, by income group</h2>
+        <p>Hover over a line to name the country, or click it to keep it highlighted. Labels mark each group's highest and lowest country in 2024.</p>
+      </figcaption>
+      <div class="multiples" id="multiples"></div>
+    </figure>
+
+    <figure id="fig-change">
+      <figcaption>
+        <h2>Twenty-year change, 2004 to 2024</h2>
+        <p>Sorted by 2024 fertility within each income group. Change is shown on the right.</p>
+      </figcaption>
+      <ul class="legend" id="legend-change"></ul>
+      <div class="chart" id="change"></div>
+    </figure>
+
+    <section class="sec" id="data">
+      <h2>Data</h2>
+      <details id="details">
+        <summary>Show the data table</summary>
+        <div class="tablewrap">
+          <table id="table">
+            <caption class="vh">Total fertility rate by country, selected years</caption>
+            <thead><tr></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+      <a class="download" href="fertility_2004_2024.csv" download>Download CSV, every year 2004–2024</a>
+      <noscript><p>The charts need JavaScript. The CSV above has every value.</p></noscript>
+    </section>
+
+    <section class="sec notes" id="notes">
+      <h2>Notes</h2>
+      <ul>
+        <li><strong>Source.</strong> World Bank, World Development Indicators: fertility rate, total (births per woman),
+          <code>SP.DYN.TFRT.IN</code>, and population, total, <code>SP.POP.TOTL</code>. Retrieved November 2026 through the
+          <a href="https://github.com/open-numbers/ddf--open_numbers--world_development_indicators">Open Numbers mirror of the WDI</a>.</li>
+        <li><strong>Income groups.</strong> World Bank classification for fiscal year 2026, effective July 2025 and based on
+          2024 GNI per capita (Atlas method). Each country keeps its current group in every year, so the chart follows
+          today's income groups back in time rather than the groups as they stood in 2004.</li>
+        <li><strong>Group averages.</strong> These are weighted by total population and cover only the countries shown, so they
+          are not the World Bank's official aggregates. China is 57% of the upper-middle-income population here and India is 56%
+          of the lower-middle-income population.</li>
+        <li><strong>Replacement level.</strong> About 2.1 births per woman is the rate at which, with low mortality, a population
+          replaces itself from one generation to the next, leaving migration aside.</li>
+      </ul>
+    </section>
+
+    <footer>&copy; 2026 Hanzi Liao &middot; <a href="../">Home</a></footer>
+  </div>
+
+  <div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var D = window.FERTILITY;
+    var Y = D.years, N = Y.length, Y0 = Y[0], Y1 = Y[N - 1];
+    var ORDER = ['L', 'LM', 'UM', 'H'];
+    var GN = { L: 'Low income', LM: 'Lower-middle income', UM: 'Upper-middle income', H: 'High income' };
+    var GS = { L: 'Low', LM: 'Lower-mid', UM: 'Upper-mid', H: 'High' };
+    var REPL = 2.1;
+    var NS = 'http://www.w3.org/2000/svg';
+    var state = { sel: '', scale: 'shared' };
+    var byIso = {};
+    D.countries.forEach(function (c) { byIso[c.iso] = c; });
+
+    // ---------- helpers ----------
+    function s(tag, attrs, parent) {
+      var e = document.createElementNS(NS, tag);
+      if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(e);
+      return e;
+    }
+    function txt(parent, x, y, str, cls, anchor) {
+      var e = s('text', { x: x, y: y }, parent);
+      if (cls) e.setAttribute('class', cls);
+      if (anchor) e.setAttribute('text-anchor', anchor);
+      e.textContent = str;
+      return e;
+    }
+    function tspan(parent, str, cls, dx) {
+      var e = s('tspan', cls ? { 'class': cls } : null, parent);
+      if (dx) e.setAttribute('dx', dx);
+      e.textContent = str;
+      return e;
+    }
+    function scale(d0, d1, r0, r1) { return function (v) { return r0 + (v - d0) / (d1 - d0) * (r1 - r0); }; }
+    function f2(v) { return v.toFixed(2); }
+    function fd(v) {
+      if (Math.abs(v) < 0.005) return '0.00';
+      return (v > 0 ? '+' : '−') + Math.abs(v).toFixed(2);
+    }
+    function path(vals, x, y) {
+      var d = '';
+      for (var i = 0; i < vals.length; i++) d += (i ? 'L' : 'M') + x(Y[i]).toFixed(1) + ',' + y(vals[i]).toFixed(1);
+      return d;
+    }
+    // Push end labels apart so they don't overlap, then draw leader lines to the true positions.
+    function spread(ys, gap, lo, hi) {
+      var o = ys.map(function (v, i) { return { i: i, v: v }; });
+      for (var it = 0; it < 80; it++) {
+        o.sort(function (a, b) { return a.v - b.v; });
+        var moved = false;
+        for (var j = 1; j < o.length; j++) {
+          var d = o[j].v - o[j - 1].v;
+          if (d < gap - 0.01) { var sh = (gap - d) / 2; o[j - 1].v -= sh; o[j].v += sh; moved = true; }
+        }
+        o.forEach(function (p) { p.v = Math.max(lo, Math.min(hi, p.v)); });
+        if (!moved) break;
+      }
+      var r = [];
+      o.forEach(function (p) { r[p.i] = p.v; });
+      return r;
+    }
+    function niceTicks(lo, hi) {
+      var span = hi - lo, step = span <= 2.5 ? 0.5 : span <= 5 ? 1 : 2, out = [];
+      for (var v = Math.ceil(lo / step - 1e-9) * step; v <= hi + 1e-9; v += step) out.push(Math.round(v * 100) / 100);
+      return out;
+    }
+    // Width of each string as rendered in a chart label, so margins fit the longest one.
+    function measure(host, strs) {
+      var sv = s('svg', { 'class': 'viz', width: 10, height: 10, style: 'position:absolute;visibility:hidden' }, host);
+      var w = strs.map(function (str) {
+        var t = txt(sv, 0, 0, '', 'lab');
+        tspan(t, str[0], 'v'); tspan(t, str[1], 'n', 6);
+        return t.getBBox().width; // includes the tspan dx gap
+      });
+      host.removeChild(sv);
+      return Math.ceil(Math.max.apply(null, w));
+    }
+    function keyLine(parent, k) {
+      var sv = s('svg', { width: 16, height: 10, 'aria-hidden': 'true', 'class': 'viz' }, parent);
+      s('line', { x1: 1, x2: 15, y1: 5, y2: 5, 'class': 's-' + k, 'stroke-width': 3, 'stroke-linecap': 'round' }, sv);
+      return sv;
+    }
+
+    // ---------- tooltip ----------
+    var tip = document.getElementById('tip');
+    function showTip(head, rows, cx, cy) {
+      tip.textContent = '';
+      var hd = document.createElement('div');
+      hd.className = 'hd';
+      head.forEach(function (part, i) {
+        var el = document.createElement(i === 0 ? 'strong' : 'span');
+        el.textContent = (i ? ' · ' : '') + part;
+        hd.appendChild(el);
+      });
+      tip.appendChild(hd);
+      rows.forEach(function (r) {
+        var row = document.createElement('div');
+        row.className = 'r' + (r.k ? '' : ' nokey');
+        if (r.k) { var key = document.createElement('i'); key.className = 'key c-' + r.k; row.appendChild(key); }
+        var b = document.createElement('b'); b.textContent = r.v; row.appendChild(b);
+        var sp = document.createElement('span'); sp.textContent = r.l; row.appendChild(sp);
+        tip.appendChild(row);
+      });
+      tip.hidden = false;
+      var w = tip.offsetWidth, h = tip.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+      var x = cx + 14, y = cy + 14;
+      if (x + w > vw - 8) x = cx - w - 14;
+      if (x < 8) x = 8;
+      if (y + h > vh - 8) y = cy - h - 14;
+      if (y < 8) y = 8;
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+    }
+    function hideTip() { tip.hidden = true; }
+
+    // ---------- stat tiles & legends ----------
+    function renderStatic() {
+      var kp = document.getElementById('kpis');
+      ORDER.forEach(function (k) {
+        var a = D.groupAvg[k];
+        var t = document.createElement('div'); t.className = 'tile';
+        var lab = document.createElement('div'); lab.className = 'lab';
+        var key = document.createElement('i'); key.className = 'key c-' + k; lab.appendChild(key);
+        lab.appendChild(document.createTextNode(GN[k]));
+        var val = document.createElement('div'); val.className = 'val'; val.textContent = f2(a[N - 1]);
+        var sm = document.createElement('small'); sm.textContent = 'in ' + Y1; val.appendChild(sm);
+        var dl = document.createElement('div'); dl.className = 'delta';
+        dl.textContent = fd(a[N - 1] - a[0]) + ' since ' + Y0;
+        t.appendChild(lab); t.appendChild(val); t.appendChild(dl);
+        kp.appendChild(t);
+      });
+
+      var lt = document.getElementById('legend-trend');
+      ORDER.forEach(function (k) {
+        var li = document.createElement('li'); keyLine(li, k);
+        li.appendChild(document.createTextNode(GN[k])); lt.appendChild(li);
+      });
+      var li = document.createElement('li');
+      var sv = s('svg', { width: 16, height: 10, 'aria-hidden': 'true', 'class': 'viz' }, li);
+      s('line', { x1: 0, x2: 16, y1: 5, y2: 5, 'class': 'ref' }, sv);
+      li.appendChild(document.createTextNode('Replacement level (2.1)'));
+      lt.appendChild(li);
+
+      var lc = document.getElementById('legend-change');
+      [['ring', '2004'], ['dot', '2024']].forEach(function (p) {
+        var li = document.createElement('li');
+        var sv = s('svg', { width: 14, height: 14, 'aria-hidden': 'true', 'class': 'viz' }, li);
+        if (p[0] === 'ring') s('circle', { cx: 7, cy: 7, r: 4, 'class': 'ring s-LM' }, sv);
+        else s('circle', { cx: 7, cy: 7, r: 5, 'class': 'f-LM' }, sv);
+        li.appendChild(document.createTextNode(p[1]));
+        lc.appendChild(li);
+      });
+      var li2 = document.createElement('li');
+      var sv2 = s('svg', { width: 10, height: 14, 'aria-hidden': 'true', 'class': 'viz' }, li2);
+      s('line', { x1: 5, x2: 5, y1: 0, y2: 14, 'class': 'ref' }, sv2);
+      li2.appendChild(document.createTextNode('Replacement level (2.1)'));
+      lc.appendChild(li2);
+      ORDER.forEach(function (k) {
+        var li = document.createElement('li'); keyLine(li, k);
+        li.appendChild(document.createTextNode(GN[k])); lc.appendChild(li);
+      });
+
+      var sel = document.getElementById('sel');
+      ORDER.slice().reverse().forEach(function (k) {
+        var og = document.createElement('optgroup'); og.label = GN[k];
+        D.countries.filter(function (c) { return c.group === k; })
+          .slice().sort(function (a, b) { return a.name.localeCompare(b.name); })
+          .forEach(function (c) { var o = document.createElement('option'); o.value = c.iso; o.textContent = c.name; og.appendChild(o); });
+        sel.appendChild(og);
+      });
+    }
+
+    // ---------- chart 1: group averages ----------
+    function renderTrend() {
+      var host = document.getElementById('trend');
+      host.textContent = '';
+      var W = host.clientWidth, narrow = W < 560;
+      var labW = measure(host, ORDER.map(function (k) { return [f2(D.groupAvg[k][N - 1]), narrow ? GS[k] : GN[k]]; }));
+      var m = { t: 12, r: 19 + labW + 2, b: 30, l: 30 };
+      var H = narrow ? 290 : 350, iw = W - m.l - m.r, ih = H - m.t - m.b;
+      var x = scale(Y0, Y1, 0, iw), y = scale(0, 7, ih, 0);
+      var svg = s('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'class': 'viz', tabindex: 0, role: 'img',
+        'aria-label': 'Line chart of average fertility by income group, ' + Y0 + ' to ' + Y1 + '. ' +
+          ORDER.map(function (k) { return GN[k] + ' ' + f2(D.groupAvg[k][0]) + ' to ' + f2(D.groupAvg[k][N - 1]); }).join('; ') +
+          '. Use left and right arrow keys to read each year.' }, host);
+      var g = s('g', { transform: 'translate(' + m.l + ',' + m.t + ')' }, svg);
+      for (var v = 0; v <= 7; v++) {
+        s('line', { x1: 0, x2: iw, y1: y(v), y2: y(v), 'class': v === 0 ? 'axis' : 'grid' }, g);
+        txt(g, -8, y(v) + 4, String(v), 'tick', 'end');
+      }
+      (narrow ? [2004, 2009, 2014, 2019, 2024] : [2004, 2008, 2012, 2016, 2020, 2024]).forEach(function (yr) {
+        txt(g, x(yr), ih + 20, String(yr), 'tick', 'middle');
+      });
+      s('line', { x1: 0, x2: iw, y1: y(REPL), y2: y(REPL), 'class': 'ref' }, g);
+      txt(g, 4, y(REPL) - 6, 'Replacement level 2.1', 'ref-label');
+
+      ORDER.forEach(function (k) { s('path', { d: path(D.groupAvg[k], x, y), 'class': 'line s-' + k }, g); });
+
+      // end labels with leader lines where they had to move
+      var endY = ORDER.map(function (k) { return y(D.groupAvg[k][N - 1]); });
+      var ly = spread(endY, 17, 6, ih);
+      ORDER.forEach(function (k, i) {
+        if (Math.abs(ly[i] - endY[i]) > 1.5) {
+          s('path', { d: 'M' + (iw + 7) + ',' + endY[i].toFixed(1) + 'L' + (iw + 13) + ',' + ly[i].toFixed(1) + 'H' + (iw + 16), 'class': 'leader' }, g);
+        }
+        s('circle', { cx: iw, cy: endY[i], r: 4, 'class': 'dot f-' + k }, g);
+        var t = txt(g, iw + 19, ly[i] + 4, '', 'lab');
+        tspan(t, f2(D.groupAvg[k][N - 1]), 'v');
+        tspan(t, narrow ? GS[k] : GN[k], 'n', 6);
+      });
+
+      // crosshair
+      var cross = s('g', { visibility: 'hidden' }, g);
+      var hair = s('line', { y1: 0, y2: ih, 'class': 'hair' }, cross);
+      var hdots = ORDER.map(function (k) { return s('circle', { r: 4, 'class': 'dot f-' + k }, cross); });
+      var hit = s('rect', { x: 0, y: 0, width: iw, height: ih, 'class': 'hit' }, g);
+      var cur = N - 1;
+      function show(i, cx, cy) {
+        cur = i;
+        var xx = x(Y[i]);
+        hair.setAttribute('x1', xx); hair.setAttribute('x2', xx);
+        ORDER.forEach(function (k, j) { hdots[j].setAttribute('cx', xx); hdots[j].setAttribute('cy', y(D.groupAvg[k][i])); });
+        cross.setAttribute('visibility', 'visible');
+        var rows = ORDER.slice().sort(function (a, b) { return D.groupAvg[b][i] - D.groupAvg[a][i]; })
+          .map(function (k) { return { k: k, v: f2(D.groupAvg[k][i]), l: GN[k] }; });
+        showTip([String(Y[i])], rows, cx, cy);
+      }
+      function fromEvent(e) {
+        var r = hit.getBoundingClientRect();
+        var i = Math.round((e.clientX - r.left) / r.width * (N - 1));
+        show(Math.max(0, Math.min(N - 1, i)), e.clientX, e.clientY);
+      }
+      hit.addEventListener('pointermove', fromEvent);
+      hit.addEventListener('pointerdown', fromEvent);
+      hit.addEventListener('pointerleave', function (e) {
+        if (e.pointerType === 'touch') return; // keep the readout after a tap; scrolling hides it
+        cross.setAttribute('visibility', 'hidden'); hideTip();
+      });
+      function kbShow() {
+        var r = svg.getBoundingClientRect();
+        show(cur, r.left + m.l + x(Y[cur]), r.top + m.t + 10);
+      }
+      svg.addEventListener('focus', kbShow);
+      svg.addEventListener('blur', function () { cross.setAttribute('visibility', 'hidden'); hideTip(); });
+      svg.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          cur = Math.max(0, Math.min(N - 1, cur + (e.key === 'ArrowRight' ? 1 : -1)));
+          kbShow();
+        }
+      });
+    }
+
+    // ---------- chart 2: small multiples ----------
+    function renderMultiples() {
+      var host = document.getElementById('multiples');
+      host.textContent = '';
+      ORDER.forEach(function (k) {
+        var div = document.createElement('div'); div.className = 'panel';
+        var h = document.createElement('h3'); var key = document.createElement('i'); key.className = 'key c-' + k;
+        h.appendChild(key); h.appendChild(document.createTextNode(GN[k] + ' '));
+        var cs = D.countries.filter(function (c) { return c.group === k; });
+        var sp = document.createElement('span'); sp.textContent = cs.length + ' countries'; h.appendChild(sp);
+        div.appendChild(h);
+        var ch = document.createElement('div'); ch.className = 'chart'; div.appendChild(ch);
+        host.appendChild(div);
+        renderPanel(ch, k, cs);
+      });
+    }
+    function renderPanel(host, k, cs) {
+      var W = host.clientWidth, H = 250;
+      // same right margin in every panel (fits the longest country label), so panels line up
+      var labW = measure(host, D.countries.map(function (c) { return [f2(c.tfr[N - 1]), c.name]; }));
+      var m = { t: 10, r: 18 + labW + 2, b: 26, l: 30 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+      var lo = 0, hi = 8;
+      if (state.scale === 'fitted') {
+        var all = [];
+        cs.forEach(function (c) { all = all.concat(c.tfr); });
+        lo = Math.floor(Math.min.apply(null, all) * 2) / 2;
+        hi = Math.ceil(Math.max.apply(null, all) * 2) / 2;
+        if (hi - lo < 1) hi = lo + 1;
+      }
+      var x = scale(Y0, Y1, 0, iw), y = scale(lo, hi, ih, 0);
+      var svg = s('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'class': 'viz', role: 'img',
+        'aria-label': GN[k] + ' countries, fertility rate ' + Y0 + ' to ' + Y1 + '. ' +
+          cs.map(function (c) { return c.name + ' ' + f2(c.tfr[0]) + ' to ' + f2(c.tfr[N - 1]); }).join('; ') }, host);
+      var g = s('g', { transform: 'translate(' + m.l + ',' + m.t + ')' }, svg);
+      niceTicks(lo, hi).forEach(function (v) {
+        s('line', { x1: 0, x2: iw, y1: y(v), y2: y(v), 'class': Math.abs(v - lo) < 1e-9 ? 'axis' : 'grid' }, g);
+        txt(g, -8, y(v) + 4, String(v), 'tick', 'end');
+      });
+      if (lo > 0) s('line', { x1: 0, x2: iw, y1: ih, y2: ih, 'class': 'axis' }, g);
+      [2004, 2014, 2024].forEach(function (yr, i) { txt(g, x(yr), ih + 19, String(yr), 'tick', i === 0 ? 'start' : i === 2 ? 'end' : 'middle'); });
+      if (REPL > lo && REPL < hi) s('line', { x1: 0, x2: iw, y1: y(REPL), y2: y(REPL), 'class': 'ref' }, g);
+
+      var lines = {};
+      cs.forEach(function (c) {
+        lines[c.iso] = s('path', { d: path(c.tfr, x, y), 'class': 'cl s-' + k + (c.iso === state.sel ? ' on' : '') }, g);
+      });
+      var inPanel = cs.some(function (c) { return c.iso === state.sel; });
+      if (inPanel) { svg.classList.add('has-focus'); g.appendChild(lines[state.sel]); }
+
+      // labels: highest and lowest in 2024, plus the selected country
+      var sorted = cs.slice().sort(function (a, b) { return b.tfr[N - 1] - a.tfr[N - 1]; });
+      var labelled = [sorted[0], sorted[sorted.length - 1]];
+      if (inPanel && labelled.indexOf(byIso[state.sel]) < 0) labelled.push(byIso[state.sel]);
+      var ey = labelled.map(function (c) { return y(c.tfr[N - 1]); });
+      var ly = spread(ey, 15, 4, ih);
+      labelled.forEach(function (c, i) {
+        if (Math.abs(ly[i] - ey[i]) > 1.5) s('path', { d: 'M' + (iw + 7) + ',' + ey[i].toFixed(1) + 'L' + (iw + 12) + ',' + ly[i].toFixed(1) + 'H' + (iw + 15), 'class': 'leader' }, g);
+        s('circle', { cx: iw, cy: ey[i], r: 4, 'class': 'dot f-' + k }, g);
+        var t = txt(g, iw + 18, ly[i] + 4, '', 'lab');
+        tspan(t, f2(c.tfr[N - 1]), 'v');
+        tspan(t, c.name, 'n', 6);
+      });
+
+      var mark = s('circle', { r: 4.5, 'class': 'dot f-' + k, visibility: 'hidden' }, g);
+      var hit = s('rect', { x: -4, y: -4, width: iw + 8, height: ih + 8, 'class': 'hit' }, g);
+      var hov = null;
+      function pick(e) {
+        var r = hit.getBoundingClientRect();
+        var px = (e.clientX - r.left - 4) / (r.width - 8) * iw, py = (e.clientY - r.top) - 4;
+        var i = Math.max(0, Math.min(N - 1, Math.round(px / iw * (N - 1))));
+        var best = null, bd = Infinity;
+        cs.forEach(function (c) { var d = Math.abs(y(c.tfr[i]) - py); if (d < bd) { bd = d; best = c; } });
+        return { c: best, i: i };
+      }
+      function setHover(c) {
+        if (hov === c) return;
+        if (hov && hov.iso !== state.sel) lines[hov.iso].classList.remove('on');
+        hov = c;
+        if (c) { lines[c.iso].classList.add('on'); g.insertBefore(lines[c.iso], mark); svg.classList.add('has-focus'); }
+        else if (!inPanel) svg.classList.remove('has-focus');
+      }
+      hit.addEventListener('pointermove', function (e) {
+        var p = pick(e);
+        setHover(p.c);
+        mark.setAttribute('cx', x(Y[p.i])); mark.setAttribute('cy', y(p.c.tfr[p.i])); mark.setAttribute('visibility', 'visible');
+        showTip([p.c.name, String(Y[p.i])], [
+          { v: f2(p.c.tfr[p.i]), l: 'births per woman in ' + Y[p.i] },
+          { v: f2(p.c.tfr[0]) + ' → ' + f2(p.c.tfr[N - 1]), l: Y0 + ' to ' + Y1 + ' (' + fd(p.c.tfr[N - 1] - p.c.tfr[0]) + ')' }
+        ], e.clientX, e.clientY);
+      });
+      hit.addEventListener('pointerleave', function () { setHover(null); mark.setAttribute('visibility', 'hidden'); hideTip(); });
+      hit.addEventListener('click', function (e) { var p = pick(e); select(p.c.iso === state.sel ? '' : p.c.iso); });
+      hit.style.cursor = 'pointer';
+    }
+
+    // ---------- chart 3: dumbbell ----------
+    function renderChange() {
+      var host = document.getElementById('change');
+      host.textContent = '';
+      var W = host.clientWidth, narrow = W < 560;
+      var labW = narrow ? 104 : 150, chgW = narrow ? 50 : 70, rowH = 26, headH = 36, axisH = 26;
+      var x = scale(0, 8, labW, W - chgW - 8);
+      var groups = ORDER.map(function (k) {
+        return { k: k, cs: D.countries.filter(function (c) { return c.group === k; })
+          .sort(function (a, b) { return b.tfr[N - 1] - a.tfr[N - 1]; }) };
+      });
+      var H = axisH + groups.reduce(function (t, gr) { return t + headH + gr.cs.length * rowH; }, 0) + 6;
+      var svg = s('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'class': 'viz', role: 'group',
+        'aria-label': 'Dumbbell chart of fertility in 2004 and 2024 for each country. Each row can be focused for details.' }, host);
+      // axis + gridlines
+      for (var v = 0; v <= 8; v++) {
+        s('line', { x1: x(v), x2: x(v), y1: axisH - 6, y2: H, 'class': v === 0 ? 'axis' : 'grid' }, svg);
+        if (!narrow || v % 2 === 0) txt(svg, x(v), 14, String(v), 'tick', 'middle');
+      }
+      txt(svg, W, 14, 'Change', 'tick', 'end');
+      s('line', { x1: x(REPL), x2: x(REPL), y1: axisH - 6, y2: H, 'class': 'ref' }, svg);
+
+      var yy = axisH;
+      groups.forEach(function (gr) {
+        txt(svg, 0, yy + headH - 11, GN[gr.k], 'ghead');
+        yy += headH;
+        gr.cs.forEach(function (c) {
+          var v0 = c.tfr[0], v1 = c.tfr[N - 1], cy = yy + rowH / 2;
+          var row = s('g', { 'class': 'row' + (c.iso === state.sel ? ' sel' : ''), tabindex: 0, role: 'button', 'data-iso': c.iso,
+            'aria-pressed': c.iso === state.sel ? 'true' : 'false',
+            'aria-label': c.name + ', ' + GN[c.group] + ': ' + f2(v0) + ' in ' + Y0 + ', ' + f2(v1) + ' in ' + Y1 + ', change ' + fd(v1 - v0) }, svg);
+          s('rect', { x: -6, y: yy + 1, width: W + 12, height: rowH - 2, rx: 4, 'class': 'row-bg' }, row);
+          var nm = txt(row, 0, cy + 4.5, c.name, 'name');
+          if (narrow) nm.setAttribute('style', 'font-size:12px');
+          s('line', { x1: x(v0), x2: x(v1), y1: cy, y2: cy, 'class': 'db s-' + c.group }, row);
+          s('circle', { cx: x(v0), cy: cy, r: 4, 'class': 'ring s-' + c.group }, row);
+          s('circle', { cx: x(v1), cy: cy, r: 5, 'class': 'dot f-' + c.group }, row);
+          txt(row, W, cy + 4, fd(v1 - v0), 'chg', 'end');
+          function tipFor(cx, cyy) {
+            showTip([c.name, GN[c.group]], [
+              { v: f2(v0), l: 'in ' + Y0 }, { v: f2(c.tfr[10]), l: 'in ' + Y[10] }, { v: f2(v1), l: 'in ' + Y1 },
+              { v: fd(v1 - v0), l: 'change over 20 years' }
+            ], cx, cyy);
+          }
+          row.addEventListener('pointermove', function (e) { tipFor(e.clientX, e.clientY); });
+          row.addEventListener('pointerleave', hideTip);
+          row.addEventListener('focus', function () { var r = row.getBoundingClientRect(); tipFor(r.left + x(v1), r.top + rowH); });
+          row.addEventListener('blur', hideTip);
+          row.addEventListener('click', function () { select(c.iso === state.sel ? '' : c.iso, c.iso); });
+          row.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(c.iso === state.sel ? '' : c.iso, c.iso); }
+          });
+          yy += rowH;
+        });
+      });
+    }
+
+    // ---------- table ----------
+    var cols = [
+      { id: 'name', label: 'Country', get: function (c) { return c.name; } },
+      { id: 'group', label: 'Income group', get: function (c) { return ORDER.indexOf(c.group); } },
+      { id: 'y0', label: '2004', get: function (c) { return c.tfr[0]; } },
+      { id: 'y5', label: '2009', get: function (c) { return c.tfr[5]; } },
+      { id: 'y10', label: '2014', get: function (c) { return c.tfr[10]; } },
+      { id: 'y15', label: '2019', get: function (c) { return c.tfr[15]; } },
+      { id: 'y20', label: '2024', get: function (c) { return c.tfr[20]; } },
+      { id: 'chg', label: 'Change', get: function (c) { return c.tfr[N - 1] - c.tfr[0]; } }
+    ];
+    var sort = { id: 'group', dir: -1 };
+    function renderTable() {
+      var tbl = document.getElementById('table');
+      var hr = tbl.tHead.rows[0]; hr.textContent = '';
+      cols.forEach(function (col) {
+        var th = document.createElement('th'); th.scope = 'col';
+        if (sort.id === col.id) th.setAttribute('aria-sort', sort.dir > 0 ? 'ascending' : 'descending');
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = col.label;
+        b.addEventListener('click', function () {
+          if (sort.id === col.id) sort.dir = -sort.dir; else { sort.id = col.id; sort.dir = col.id === 'name' ? 1 : -1; }
+          renderTable();
+        });
+        th.appendChild(b); hr.appendChild(th);
+      });
+      var col = cols.filter(function (c) { return c.id === sort.id; })[0];
+      var rows = D.countries.slice().sort(function (a, b) {
+        var va = col.get(a), vb = col.get(b);
+        var r = (typeof va === 'string' ? va.localeCompare(vb) : va - vb) * sort.dir;
+        return r || b.tfr[N - 1] - a.tfr[N - 1];
+      });
+      var tb = tbl.tBodies[0]; tb.textContent = '';
+      rows.forEach(function (c) {
+        var tr = document.createElement('tr');
+        if (c.iso === state.sel) tr.className = 'sel';
+        cols.forEach(function (cl, i) {
+          var td = document.createElement(i === 0 ? 'th' : 'td');
+          if (i === 0) td.scope = 'row';
+          if (cl.id === 'name') td.textContent = c.name;
+          else if (cl.id === 'group') {
+            var sp = document.createElement('span'); sp.className = 'g';
+            var key = document.createElement('i'); key.className = 'key c-' + c.group; sp.appendChild(key);
+            sp.appendChild(document.createTextNode(GN[c.group])); td.appendChild(sp);
+          } else if (cl.id === 'chg') td.textContent = fd(cl.get(c));
+          else td.textContent = f2(cl.get(c));
+          tr.appendChild(td);
+        });
+        tr.addEventListener('click', function () { select(c.iso === state.sel ? '' : c.iso); });
+        tb.appendChild(tr);
+      });
+    }
+
+    // ---------- state ----------
+    function select(iso, focusIso) {
+      state.sel = iso;
+      document.getElementById('sel').value = iso;
+      document.getElementById('clear').hidden = !iso;
+      renderMultiples(); renderChange(); renderTable();
+      if (focusIso) {
+        // the dumbbell was rebuilt; give keyboard focus back to the row that was activated
+        var row = document.querySelector('#change .row[data-iso="' + focusIso + '"]');
+        if (row) row.focus({ preventScroll: true });
+      }
+    }
+    function renderAll() { hideTip(); renderTrend(); renderMultiples(); renderChange(); }
+
+    renderStatic();
+    renderAll();
+    renderTable();
+
+    document.getElementById('sel').addEventListener('change', function (e) { select(e.target.value); });
+    document.getElementById('clear').addEventListener('click', function () { select(''); });
+    Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
+      b.addEventListener('click', function () {
+        state.scale = b.getAttribute('data-scale');
+        Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        renderMultiples();
+      });
+    });
+    var lastW = document.querySelector('.page').clientWidth, raf = 0;
+    window.addEventListener('resize', function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        var w = document.querySelector('.page').clientWidth;
+        if (w !== lastW) { lastW = w; renderAll(); }
+      });
+    });
+    window.addEventListener('scroll', hideTip, { passive: true });
+  })();
+  </script>
+</body>
+</html>
