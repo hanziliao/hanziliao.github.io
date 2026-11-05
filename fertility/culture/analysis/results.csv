@@ -1,0 +1,78 @@
+measure,role,label,spec,spec_label,b,se,p,n,r2
+history,main,"State history index, Putterman–Weil v3 (0–1)",raw,No controls,3.1059,1.5457,0.0445,136,0.0263
+history,main,"State history index, Putterman–Weil v3 (0–1)",ctrl,"Starting fertility, income, growth",0.0501,1.4553,0.9725,136,0.2372
+history,main,"State history index, Putterman–Weil v3 (0–1)",region,… plus region,-1.5324,1.5856,0.3338,136,0.4298
+history,main,"State history index, Putterman–Weil v3 (0–1)",ctrl_low,"Controls, TFR < 2.5 in 2004",1.5322,2.3258,0.5101,68,0.2035
+history,main,"State history index, Putterman–Weil v3 (0–1)",ctrl_high,"Controls, TFR ≥ 2.5 in 2004",-1.5594,1.7149,0.3632,68,0.0928
+history,main,"State history index, Putterman–Weil v3 (0–1)",level,TFR 2024 given income,-3.7905,2.2818,0.0967,136,0.7416
+history,main,"State history index, Putterman–Weil v3 (0–1)",level_region,"TFR 2024 given income, plus region",-0.5663,2.5375,0.8234,136,0.8058
+tradition,main,"Traditional values, WVS/EVS survey nearest 2004 (sign flipped)",raw,No controls,-8.1425,2.0255,0.0001,87,0.1484
+tradition,main,"Traditional values, WVS/EVS survey nearest 2004 (sign flipped)",ctrl,"Starting fertility, income, growth",-0.5116,2.4768,0.8363,87,0.3333
+tradition,main,"Traditional values, WVS/EVS survey nearest 2004 (sign flipped)",region,… plus region,2.7448,3.1420,0.3823,87,0.5027
+tradition,main,"Traditional values, WVS/EVS survey nearest 2004 (sign flipped)",ctrl_low,"Controls, TFR < 2.5 in 2004",0.1443,2.1607,0.9467,61,0.2327
+tradition,main,"Traditional values, WVS/EVS survey nearest 2004 (sign flipped)",ctrl_high,"Controls, TFR ≥ 2.5 in 2004",-5.7482,3.6243,0.1127,26,0.4135
+tradition,main,"Traditional values, WVS/EVS survey nearest 2004 (sign flipped)",level,TFR 2024 given income,12.6222,2.8801,0.0000,87,0.6845
+tradition,main,"Traditional values, WVS/EVS survey nearest 2004 (sign flipped)",level_region,"TFR 2024 given income, plus region",9.8832,3.9662,0.0127,87,0.7897
+religion,main,"Religion important in daily life, % (Gallup 2006–09)",raw,No controls,-7.6485,1.6622,0.0000,104,0.1421
+religion,main,"Religion important in daily life, % (Gallup 2006–09)",ctrl,"Starting fertility, income, growth",-4.1344,2.3453,0.0779,104,0.3246
+religion,main,"Religion important in daily life, % (Gallup 2006–09)",region,… plus region,-1.8508,2.4674,0.4532,104,0.4856
+religion,main,"Religion important in daily life, % (Gallup 2006–09)",ctrl_low,"Controls, TFR < 2.5 in 2004",-3.1786,2.7488,0.2475,54,0.3135
+religion,main,"Religion important in daily life, % (Gallup 2006–09)",ctrl_high,"Controls, TFR ≥ 2.5 in 2004",-5.8014,2.1893,0.0081,50,0.1724
+religion,main,"Religion important in daily life, % (Gallup 2006–09)",level,TFR 2024 given income,7.2850,3.4281,0.0336,104,0.7129
+religion,main,"Religion important in daily life, % (Gallup 2006–09)",level_region,"TFR 2024 given income, plus region",3.1879,3.2495,0.3266,104,0.7986
+lto,explore,"Long-term orientation, Hofstede (0–100)",raw,No controls,6.5350,2.1404,0.0023,85,0.1171
+lto,explore,"Long-term orientation, Hofstede (0–100)",ctrl,"Starting fertility, income, growth",-0.4722,2.3172,0.8385,85,0.3561
+lto,explore,"Long-term orientation, Hofstede (0–100)",region,… plus region,-2.0493,2.4501,0.4029,85,0.5437
+lto,explore,"Long-term orientation, Hofstede (0–100)",ctrl_low,"Controls, TFR < 2.5 in 2004",-2.6978,2.6547,0.3095,60,0.3859
+lto,explore,"Long-term orientation, Hofstede (0–100)",ctrl_high,"Controls, TFR ≥ 2.5 in 2004",1.2317,2.7372,0.6527,25,0.3033
+lto,explore,"Long-term orientation, Hofstede (0–100)",level,TFR 2024 given income,-12.9028,2.8170,0.0000,85,0.7133
+lto,explore,"Long-term orientation, Hofstede (0–100)",level_region,"TFR 2024 given income, plus region",-9.0329,3.0366,0.0029,85,0.8221
+history_adj,alt,"State history, ancestry-adjusted (Putterman–Weil)",raw,No controls,1.7795,1.4949,0.2339,136,0.0086
+history_adj,alt,"State history, ancestry-adjusted (Putterman–Weil)",ctrl,"Starting fertility, income, growth",-2.7887,1.6543,0.0918,136,0.2526
+history_adj,alt,"State history, ancestry-adjusted (Putterman–Weil)",region,… plus region,-0.6428,1.8682,0.7308,136,0.4264
+history_adj,alt,"State history, ancestry-adjusted (Putterman–Weil)",ctrl_low,"Controls, TFR < 2.5 in 2004",-2.7684,2.8584,0.3328,68,0.2152
+history_adj,alt,"State history, ancestry-adjusted (Putterman–Weil)",ctrl_high,"Controls, TFR ≥ 2.5 in 2004",-1.2543,1.8620,0.5005,68,0.0886
+history_adj,alt,"State history, ancestry-adjusted (Putterman–Weil)",level,TFR 2024 given income,-5.6203,2.7123,0.0382,136,0.7458
+history_adj,alt,"State history, ancestry-adjusted (Putterman–Weil)",level_region,"TFR 2024 given income, plus region",-1.1462,2.6298,0.6629,136,0.8060
+agri,alt,Thousand years since the Neolithic transition,raw,No controls,3.9598,1.6099,0.0139,148,0.0405
+agri,alt,Thousand years since the Neolithic transition,ctrl,"Starting fertility, income, growth",1.4832,1.4335,0.3008,148,0.2785
+agri,alt,Thousand years since the Neolithic transition,region,… plus region,-1.6836,2.3023,0.4646,148,0.4386
+agri,alt,Thousand years since the Neolithic transition,ctrl_low,"Controls, TFR < 2.5 in 2004",3.7365,2.2070,0.0905,71,0.2958
+agri,alt,Thousand years since the Neolithic transition,ctrl_high,"Controls, TFR ≥ 2.5 in 2004",-1.9970,1.8053,0.2686,77,0.0675
+agri,alt,Thousand years since the Neolithic transition,level,TFR 2024 given income,-1.2789,2.4510,0.6018,148,0.7130
+agri,alt,Thousand years since the Neolithic transition,level_region,"TFR 2024 given income, plus region",3.0087,3.4775,0.3869,148,0.8033
+tradition_latest,alt,"Traditional values, latest survey 2017–22 (sign flipped)",raw,No controls,-6.6308,1.8913,0.0005,102,0.1016
+tradition_latest,alt,"Traditional values, latest survey 2017–22 (sign flipped)",ctrl,"Starting fertility, income, growth",1.0043,2.3439,0.6683,102,0.3515
+tradition_latest,alt,"Traditional values, latest survey 2017–22 (sign flipped)",region,… plus region,1.6699,2.6036,0.5213,102,0.4932
+tradition_latest,alt,"Traditional values, latest survey 2017–22 (sign flipped)",ctrl_low,"Controls, TFR < 2.5 in 2004",2.2982,2.9972,0.4432,66,0.2264
+tradition_latest,alt,"Traditional values, latest survey 2017–22 (sign flipped)",ctrl_high,"Controls, TFR ≥ 2.5 in 2004",-4.2877,2.6480,0.1054,36,0.2974
+tradition_latest,alt,"Traditional values, latest survey 2017–22 (sign flipped)",level,TFR 2024 given income,11.6712,3.1902,0.0003,102,0.6729
+tradition_latest,alt,"Traditional values, latest survey 2017–22 (sign flipped)",level_region,"TFR 2024 given income, plus region",9.6806,2.8692,0.0007,102,0.7730
+gender,alt,"Men should have more right to jobs, % agree (nearest 2004)",raw,No controls,-2.7602,1.9930,0.1661,90,0.0174
+gender,alt,"Men should have more right to jobs, % agree (nearest 2004)",ctrl,"Starting fertility, income, growth",1.1761,1.6364,0.4723,90,0.3633
+gender,alt,"Men should have more right to jobs, % agree (nearest 2004)",region,… plus region,0.2803,3.2155,0.9305,90,0.5204
+gender,alt,"Men should have more right to jobs, % agree (nearest 2004)",ctrl_low,"Controls, TFR < 2.5 in 2004",-1.8989,2.9156,0.5149,63,0.2299
+gender,alt,"Men should have more right to jobs, % agree (nearest 2004)",ctrl_high,"Controls, TFR ≥ 2.5 in 2004",1.3636,3.3267,0.6819,27,0.3926
+gender,alt,"Men should have more right to jobs, % agree (nearest 2004)",level,TFR 2024 given income,4.0608,3.2982,0.2182,90,0.6474
+gender,alt,"Men should have more right to jobs, % agree (nearest 2004)",level_region,"TFR 2024 given income, plus region",2.9910,3.9673,0.4509,90,0.7655
+religion_ivs,alt,"Religion very important, % (WVS/EVS, earliest)",raw,No controls,-8.7825,1.8354,0.0000,103,0.1740
+religion_ivs,alt,"Religion very important, % (WVS/EVS, earliest)",ctrl,"Starting fertility, income, growth",-1.4217,2.2217,0.5222,103,0.3851
+religion_ivs,alt,"Religion very important, % (WVS/EVS, earliest)",region,… plus region,-0.9922,3.0587,0.7457,103,0.5127
+religion_ivs,alt,"Religion very important, % (WVS/EVS, earliest)",ctrl_low,"Controls, TFR < 2.5 in 2004",-2.6261,2.4817,0.2900,66,0.2312
+religion_ivs,alt,"Religion very important, % (WVS/EVS, earliest)",ctrl_high,"Controls, TFR ≥ 2.5 in 2004",2.4011,2.4944,0.3358,37,0.2665
+religion_ivs,alt,"Religion very important, % (WVS/EVS, earliest)",level,TFR 2024 given income,10.5464,2.8901,0.0003,103,0.6949
+religion_ivs,alt,"Religion very important, % (WVS/EVS, earliest)",level_region,"TFR 2024 given income, plus region",6.5875,3.0455,0.0305,103,0.7627
+god,alt,"Importance of God, 1–10 (WVS/EVS, earliest)",raw,No controls,-7.1925,2.3903,0.0026,100,0.1183
+god,alt,"Importance of God, 1–10 (WVS/EVS, earliest)",ctrl,"Starting fertility, income, growth",-0.5907,2.7284,0.8286,100,0.3430
+god,alt,"Importance of God, 1–10 (WVS/EVS, earliest)",region,… plus region,0.2481,3.1437,0.9371,100,0.4900
+god,alt,"Importance of God, 1–10 (WVS/EVS, earliest)",ctrl_low,"Controls, TFR < 2.5 in 2004",-0.4051,3.2958,0.9022,64,0.2279
+god,alt,"Importance of God, 1–10 (WVS/EVS, earliest)",ctrl_high,"Controls, TFR ≥ 2.5 in 2004",-1.6340,3.6734,0.6565,36,0.2115
+god,alt,"Importance of God, 1–10 (WVS/EVS, earliest)",level,TFR 2024 given income,9.7383,3.1517,0.0020,100,0.6523
+god,alt,"Importance of God, 1–10 (WVS/EVS, earliest)",level_region,"TFR 2024 given income, plus region",6.1427,3.2418,0.0581,100,0.7503
+affiliated,alt,"Religiously unaffiliated, % (Pew 2010, sign flipped)",raw,No controls,-3.1064,1.8947,0.1011,151,0.0239
+affiliated,alt,"Religiously unaffiliated, % (Pew 2010, sign flipped)",ctrl,"Starting fertility, income, growth",1.3064,1.8461,0.4792,151,0.2864
+affiliated,alt,"Religiously unaffiliated, % (Pew 2010, sign flipped)",region,… plus region,-0.3891,1.8007,0.8289,151,0.4508
+affiliated,alt,"Religiously unaffiliated, % (Pew 2010, sign flipped)",ctrl_low,"Controls, TFR < 2.5 in 2004",3.2764,2.8178,0.2449,71,0.2885
+affiliated,alt,"Religiously unaffiliated, % (Pew 2010, sign flipped)",ctrl_high,"Controls, TFR ≥ 2.5 in 2004",-2.4888,1.4492,0.0859,80,0.0880
+affiliated,alt,"Religiously unaffiliated, % (Pew 2010, sign flipped)",level,TFR 2024 given income,6.9009,2.1241,0.0012,151,0.7202
+affiliated,alt,"Religiously unaffiliated, % (Pew 2010, sign flipped)",level_region,"TFR 2024 given income, plus region",4.7528,2.0851,0.0226,151,0.8074
