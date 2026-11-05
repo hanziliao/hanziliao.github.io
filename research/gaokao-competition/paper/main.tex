@@ -1,0 +1,460 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage[round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\onehalfspacing
+\setlist{itemsep=2pt,topsep=4pt}
+
+\newtheorem{assumption}{Assumption}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+
+\title{Competing to Conform?\\[4pt]
+\large College-Entrance Competition, Worker Traits, and Regional Growth in China}
+\author{Hanzi Liao\thanks{University of Macau, Department of Finance and Business Economics. Email: \href{mailto:yc57040@um.edu.mo}{yc57040@um.edu.mo}.}}
+\date{Draft: November 2026\\[2pt] \small Preliminary and incomplete. The empirical sections describe the planned analysis; no estimates are reported yet.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent China's college entrance exam, the Gaokao, allocates university seats through province-specific quotas, so students of similar ability face very different odds of admission depending on their province and birth cohort. This paper asks whether the intensity of that competition shapes the people it produces. Does a fiercer contest make workers more diligent, more conventional, or both? And what does that imply for growth where those workers end up? I develop a tournament model in which students split study time between exam drill and exploration that builds creative capital. Tighter quotas raise drill and lower exploration among students expected to clear the cutoff, and do the reverse among those expected to fall short. Effort and exploration always move in opposite directions. The productivity effect of competition declines with an industry's creativity intensity, and under isoelastic technologies its sign across industries is pinned down by the sign of the effort response. I then propose an empirical design with three elements. It identifies these effects from within-province changes in competition driven by birth-cohort size and by shift-share variation in university seat supply. It assigns treatment by pre-determined residence to neutralize exam-motivated migration. And it measures aggregate effects where graduates work rather than where they sat the exam.
+
+\medskip
+\noindent\textbf{JEL:} I23, I26, J24, O15, R23. \quad
+\textbf{Keywords:} Gaokao, tournaments, competition, non-cognitive skills, conformity, entrepreneurship, migration, human capital.
+\end{abstract}
+
+\newpage
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+Every June more than thirteen million Chinese students sit the National College Entrance Examination, the Gaokao \citep{chinadaily2025gaokao,scmp2026gaokao}. The exam is a tournament in the literal sense of \citet{lazear1981rank}. Students are ranked within their province, and university seats are handed out in rank order against quotas fixed in advance for each province. Universities admit disproportionately from their home province, and quotas do not track the distribution of pre-college human capital across provinces \citep{yang2024spatial,jia2025highest}. As a result, the odds that a student of given ability reaches a given university depend on where, and in which year, she was born. Competition intensity, the ratio of exam takers to seats, varies severalfold across provinces and moves substantially over time within provinces.
+
+Two popular views of what this competition does are in tension. In the first, the Gaokao forges diligence: students who survive a brutal contest bring discipline and drive to the workplace. In the second, exam-oriented schooling forges conformity: it produces hard workers who drill for a known test and stick to convention, at the expense of the exploratory habits that innovation and entrepreneurship require. Both views matter for growth, and more so as China moves from catch-up growth toward innovation \citep{li2017human}. Related evidence is suggestive but does not settle the question. The prize at stake is large: crossing the elite-college cutoff raises first-job wages \citep{jia2021just}. High scorers are \emph{less} likely to start firms and more likely to enter the state sector \citep{bai2025entrepreneurial}. Historical exam intensity under the imperial \emph{keju} predicts more schooling today \citep{chen2020long} and also more corporate innovation \citep{liu2024historical}.
+
+Answering the question is hard for three reasons. First, cross-provincial differences in competition are confounded with culture, including the long shadow of the \emph{keju} \citep{chen2020long,bai2016elite}, and with income and the local supply of universities. Second, competition changes \emph{who} reaches college, so comparing graduates mixes trait formation with selection and with changes in attainment. Third, people move at every stage. Families relocate so that their children sit the exam in easier provinces \citep{li2023educational,wang2025education}. Students cross provinces for college \citep{yang2024spatial}. Graduates move again for work \citep{zhao2019migration}. Growth effects therefore appear where graduates work, not where they were examined.
+
+This paper makes two contributions. The first is a simple tournament model that disciplines the question. Students choose how much to study and how to split study time between \emph{drill}, which raises the exam score, and \emph{exploration}, which builds creative capital but is not rewarded by the exam. Four results follow.
+\begin{itemize}
+  \item Tighter quotas raise drill and total effort and lower exploration among students expected to clear the cutoff (``favorites''), and they do the reverse among students expected to fall short (``underdogs''), a discouragement effect in the spirit of \citet{brown2011quitters}.
+  \item Within every student, effort and exploration move in opposite directions.
+  \item Average effort is hump-shaped in competition.
+  \item The productivity effect of competition declines with an industry's creativity intensity. Under isoelastic technologies it changes sign at a threshold that depends only on curvature parameters, and its slope across industries has the opposite sign to the workforce's effort response. This last result is a cross-equation restriction that links individual-level and city-level tests.
+\end{itemize}
+
+The second contribution is an empirical design that addresses the three problems above.
+\begin{itemize}
+  \item Province and cohort fixed effects absorb persistent culture. Identification comes from within-province changes in competition driven by two shocks with different threats to validity: the size of the birth cohort reaching age eighteen, and shift-share variation in the supply of university seats. Several admission-policy events supplement them. If the two instruments yield the same estimate, the effect runs through competition itself rather than through cohort size or local universities as such.
+  \item Outcomes are measured for entire birth cohorts, not only for graduates. Treatment effects are allowed to differ by predicted position relative to the cutoff, as the model requires. People who never sat the exam provide a placebo.
+  \item Treatment is assigned by pre-determined residence, which neutralizes exam-motivated migration. Aggregate effects are measured with a city-by-industry design that weights each city's workforce by its graduates' origins.
+\end{itemize}
+
+The paper relates to several literatures. Work on the Gaokao and elite education studies the \emph{prize} of admission \citep{jia2021just}, the occupational choices of high scorers \citep{bai2025entrepreneurial}, gender gaps under pressure and in reactions to failure \citep{cai2019gender,kang2024gender}, and the efficiency of college--student matching \citep{zhong2021medium}. I treat the \emph{intensity of competition} as the treatment and study the traits it shapes. Work on the spatial allocation of seats emphasizes the trade-off between aggregate human capital and regional equality, and the brain drain it induces \citep{yang2024spatial,liu_zhang_quota,shen2024education}. I add the composition of traits, not just the quantity of skill, and track it to where it is employed. Work on China's exam culture relies mostly on historical cross-sections \citep{chen2020long,bai2016elite,liu2024historical}. I use modern within-province variation. Finally, the paper connects tournament theory \citep{lazear1981rank,brown2011quitters}, the effect of selection quotas on human-capital investment \citep{xu2024human}, and the literature on competitiveness and non-cognitive skills \citep{buser2014gender,buser2021competitiveness,heckman2006effects,cunha2007technology}. It does so by modeling a tournament that changes the \emph{mix} of skills rather than only their level. The aggregate design builds on \citet{che2018human}, who show that the 1999 college expansion raised productivity in skill-intensive industries.
+
+This draft presents the framework and the design. Data assembly is under way. Section~\ref{sec:background} describes the institutions. Section~\ref{sec:model} presents the model. Sections~\ref{sec:data} and~\ref{sec:strategy} describe the data and the empirical strategy. Section~\ref{sec:planned} lists the pre-specified analyses. Section~\ref{sec:conclusion} concludes.
+
+%======================================================================
+\section{Institutional Background}\label{sec:background}
+%======================================================================
+
+\subsection{The Gaokao and provincial quotas}
+
+Students register for the Gaokao in a province, normally that of their household registration (\emph{hukou}), with increasing weight on high-school enrollment records. Scores are ranked within the province, and provincial authorities set tier cutoffs. Each university publishes an admission plan by province and admits students within each province in score order. Scores are therefore not comparable across provinces, and the number of seats a province receives is fixed before the exam. Universities admit a disproportionate share of students from their home province, so provinces that host many universities, notably the municipalities of Beijing, Shanghai and Tianjin, offer far higher admission rates than populous provinces with few universities \citep{jia2025highest,yang2024spatial}. For a student of given ability, the probability of admission to a given tier depends on the ratio of seats to takers in her province and year. That ratio is the object of this paper.
+
+\subsection{Sources of change over time}
+
+Competition intensity within a province changes over time for several reasons.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Seat supply.} The 1999 expansion raised enrollment sharply. Because admission is quota-based, the increase differed across provinces \citep{shen2024education,che2018human}. Later expansions and national programs for elite universities changed each university's capacity, and through home bias in quotas, the seats available to each province.
+  \item \emph{Quota reallocation.} From 2008, a cooperation plan shifted places from universities in developed regions toward students in populous central and western provinces. From 2012, targeted plans reserved places at selective universities for students from poor and rural counties.
+  \item \emph{Exam reform.} From 2014, Shanghai and Zhejiang piloted a new Gaokao with subject choice, first administered in 2017. Other provinces followed in waves. These reforms change the \emph{nature} of the exam more than its intensity.
+  \item \emph{Cohort size.} The number of eighteen-year-olds in a province reflects fertility eighteen years earlier, including province-specific enforcement of birth-control policy \citep{ebenstein2010missing}. If quotas adjust slowly, cohort size moves competition. The first stage below tests this directly.
+\end{enumerate}
+
+\subsection{Migration and eligibility}
+
+Because eligibility is tied to residence, families have an incentive to relocate, or to acquire registration, in provinces with easier admission. Provinces have responded with joint \emph{hukou}-and-enrollment eligibility rules. Since 2012, reforms have allowed migrant children to sit the Gaokao in their host province under conditions that vary widely across provinces. These reforms increased child migration \citep{li2023educational,wang2025education}. After admission, students often transfer their \emph{hukou} to the university's city, and many move again for work \citep{zhao2019migration}. A person's exam province, college province, current \emph{hukou} province and workplace can therefore all differ. Section~\ref{sec:migration} explains how the design handles each margin.
+
+%======================================================================
+\section{Conceptual Framework}\label{sec:model}
+%======================================================================
+
+\subsection{Setup}
+
+A province has a unit mass of students with ability $a\sim F$. Each student chooses \emph{drill} $d\ge 0$ and \emph{exploration} $z\ge 0$. Total study effort is $e=d+z$. Drill raises the exam score; exploration does not, but it builds creative capital $\psi(z)$. The time decomposition is definitional: $d$ collects every activity that raises the score, and $z$ collects every activity that builds creative capital without doing so. The student is admitted if her score $a+d+\varepsilon$ exceeds the provincial cutoff $\tau$, where $\varepsilon\sim G$ is exam noise. Admission is worth $V>0$. She solves
+\begin{equation}\label{eq:U}
+\max_{d,z\ge 0}\; V\bigl[1-G(\tau-a-d)\bigr] + b\,\psi(z) - c(d+z),
+\end{equation}
+where $b>0$ is the weight she places on creative capital. The cutoff clears the quota: the admitted share equals the admission rate $q\in(0,1)$. Competition is $C\equiv-\log q$.
+
+\begin{assumption}[Primitives]\label{as:prim}
+$G$ has a continuously differentiable density $g$ that is symmetric about zero and strictly unimodal: $g'(x)>0$ for $x<0$ and $g'(x)<0$ for $x>0$. The cost $c$ is twice continuously differentiable and strictly convex, with $c(0)=c'(0)=0$ and $c'(e)\to\infty$. The function $\psi$ is twice continuously differentiable, strictly increasing and strictly concave, with $\psi'(0^+)=\infty$ and $\psi'(z)\to 0$ as $z\to\infty$.
+\end{assumption}
+
+For a given $d$, the optimal exploration $z^*(d)$ solves $b\psi'(z)=c'(d+z)$. Define the reduced cost $K(d)\equiv\min_{z\ge 0}\{c(d+z)-b\psi(z)\}$. It satisfies $K'(d)=c'(d+z^*(d))$ and
+$K''(d)=\bigl[1/c''(e)+1/(b|\psi''(z)|)\bigr]^{-1}>0$, evaluated at $e=d+z^*(d)$ and $z=z^*(d)$.
+
+\begin{assumption}[Sufficient noise]\label{as:noise}
+$V\sup_x|g'(x)|<\inf_{d\ge 0}K''(d)$.
+\end{assumption}
+
+Assumption~\ref{as:noise} is the standard requirement in tournament models that noise be dispersed enough for the first-order approach to be valid. It makes the reduced objective strictly concave in $d$. It can be checked in closed form under the parametrization of Section~\ref{sec:numerics}.
+
+\subsection{Individual choices}
+
+Let $z_0$ solve $b\psi'(z_0)=c'(z_0)$ and let $M_0\equiv c'(z_0)$. Define the student's \emph{marginal stake} $M\equiv Vg(\tau-a-d^*)$: the value of the admission probability gained from one more unit of drill.
+
+\begin{lemma}[Policy functions]\label{lem:policy}
+Under Assumptions~\ref{as:prim}--\ref{as:noise}, problem~\eqref{eq:U} has a unique solution. The student drills ($d^*>0$) if and only if $Vg(\tau-a)>M_0$. Effort and exploration depend on the marginal stake only:
+\begin{equation}\label{eq:policy}
+e^*=c'^{-1}\bigl(\max\{M,M_0\}\bigr),\qquad z^*=\psi'^{-1}\bigl(\max\{M,M_0\}/b\bigr).
+\end{equation}
+Hence $e^*$ is weakly increasing and $z^*$ weakly decreasing in $M$.
+\end{lemma}
+
+The marginal stake is largest for students whose expected score lies near the cutoff, where the noise density peaks. Students far above the cutoff coast, and students far below it stop drilling. A change in competition moves the cutoff, and with it the marginal stake of each student.
+
+\begin{lemma}[Cutoff]\label{lem:cutoff}
+For each $q\in(0,1)$ there is a unique market-clearing cutoff $\tau(q)$. It is strictly decreasing in $q$, so $\tau$ is strictly increasing in competition $C$.
+\end{lemma}
+
+\subsection{Competition, effort and exploration}
+
+Call a student a \emph{favorite} if her expected score exceeds the cutoff ($x^*\equiv\tau-a-d^*<0$) and an \emph{underdog} if it falls short ($x^*>0$).
+
+\begin{proposition}[Favorites and underdogs]\label{prop:fav}
+Consider an increase in competition $C$, and a student with $d^*>0$. If she is a favorite, her drill and total effort rise and her exploration falls. If she is an underdog, her drill and total effort fall and her exploration rises. Students with $Vg(\tau-a)<M_0$ do not drill, and small changes in $C$ leave their choices unchanged.
+\end{proposition}
+
+\begin{corollary}[Effort--exploration trade-off]\label{cor:tradeoff}
+For every student, $de^*/dC$ and $dz^*/dC$ have opposite signs or are both zero. Competition never raises effort and exploration together.
+\end{corollary}
+
+Proposition~\ref{prop:fav} implies that the population-average effect of competition can have either sign. Tighter competition helps the effort of students who are expected to succeed and discourages the rest. Averaged over a cohort, effort is hump-shaped in competition (Section~\ref{sec:numerics}). Corollary~\ref{cor:tradeoff} is the model's formal version of the claim that competition breeds hard workers who stick to convention. The two traits are not independent responses: they are two sides of a single reallocation of time.
+
+\subsection{From school to work}
+
+\begin{assumption}[Persistence]\label{as:persist}
+A worker's on-the-job effort is $h(e)$ for an increasing function $h$, and her creative capital is $\psi(z)$, where $(e,z)$ are her schooling choices. Her log productivity in industry $j$ is
+\begin{equation}\label{eq:prod}
+\log y_{j}=\theta_j+(1-\rho_j)\log h(e)+\rho_j\log\psi(z),
+\end{equation}
+where $\rho_j\in[0,1]$ is the industry's creativity intensity.
+\end{assumption}
+
+Persistence is the self-productivity of skills emphasized by \citet{cunha2007technology}. Non-cognitive skills formed in adolescence predict adult outcomes \citep{heckman2006effects}.
+
+\begin{proposition}[Industry heterogeneity]\label{prop:industry}
+For any group of workers who were favorites with $d^*>0$, the effect of competition on average log productivity, $\partial\E[\log y_j]/\partial C$, is strictly decreasing in $\rho_j$. It is positive at $\rho_j=0$ and negative at $\rho_j=1$, so it changes sign at a unique $\rho^*\in(0,1)$.
+\end{proposition}
+
+\begin{corollary}[Isoelastic technologies]\label{cor:iso}
+Let $c(e)=e^{1+\kappa}/(1+\kappa)$, $\psi(z)=z^\alpha/\alpha$ and $h(e)=e$, with $\kappa>0$ and $\alpha\in(0,1)$. Then for every student and every change in competition, $\Delta\log\psi(z^*)=-\frac{\alpha\kappa}{1-\alpha}\,\Delta\log e^*$. Consequently, for \emph{any} group of workers,
+\begin{equation}\label{eq:iso}
+\Delta\,\E[\log y_j]=\Bigl(1-\frac{\rho_j}{\rho^*}\Bigr)\,\Delta\,\E[\log e^*],\qquad \rho^*=\frac{1-\alpha}{1-\alpha+\alpha\kappa}.
+\end{equation}
+The slope of the competition effect across industries has the opposite sign to the group's average effort response.
+\end{corollary}
+
+Corollary~\ref{cor:iso} delivers a cross-equation restriction. If competition raises the average effort of a city's graduate workforce, its productivity effect must decline with industry creativity intensity, and conversely. The restriction holds whatever the mix of favorites and underdogs in the group.
+
+\subsection{Entrepreneurship, selection and migration}
+
+\begin{remark}[Entrepreneurship versus opportunity cost]\label{rem:entre}
+Suppose that after school an individual chooses between wage employment, paying $w(a)$, and entrepreneurship, paying $\pi(a,\psi(z))+\nu$ with $\nu$ idiosyncratic and $\pi$ increasing in creative capital. Competition lowers entrepreneurship among favorites through $z$, holding ability and the outside option fixed. The opportunity-cost mechanism documented by \citet{bai2025entrepreneurial} works instead through $w(a)$, for example the premium of state-sector jobs. It predicts an entrepreneurship gap that tracks ability and the sectoral premium and does not respond to competition conditional on ability. The two mechanisms are therefore distinguishable.
+\end{remark}
+
+\begin{remark}[Selection]\label{rem:selection}
+The admitted set $\{a+d^*+\varepsilon\ge\tau\}$ becomes more selected as $C$ rises. Comparisons among graduates therefore mix Proposition~\ref{prop:fav} with changes in the composition of who graduates. A birth cohort, by contrast, is fixed with respect to $C$ in the absence of migration. Comparisons of whole cohorts recover the effects of Proposition~\ref{prop:fav}, averaged over ability.
+\end{remark}
+
+\begin{remark}[Migration]\label{rem:migration}
+Suppose a family can move to a province with a lower cutoff $\tau'<\tau$ at an idiosyncratic cost. The gain in admission probability is largest for students whose expected score lies near the cutoff, which is exactly where Proposition~\ref{prop:fav} predicts the largest responses. Assigning treatment by exam province would therefore select on the response margin. The empirical design assigns treatment by pre-determined residence instead.
+\end{remark}
+
+\subsection{Numerical illustration}\label{sec:numerics}
+
+To illustrate, I set $a\sim N(0,1)$, $\varepsilon\sim N(0,1.75^2)$, $V=2.5$, $b=0.2$, $\kappa=1$ and $\alpha=0.5$. Assumption~\ref{as:noise} holds: $V\sup|g'|/\inf K''=0.59$. These values are illustrative, not calibrated. Appendix~\ref{app:numerics} describes the algorithm.
+
+Figure~\ref{fig:policies} plots effort and exploration by ability at admission rates of 40\% and 10\%. Effort peaks for students whose expected score is near the cutoff. Tightening the quota shifts this hump up the ability distribution: effort rises for strong students and collapses for weaker ones, and exploration mirrors effort. Figure~\ref{fig:competition} averages over students. Mean effort in the whole cohort peaks at $C\approx0.7$, an admission rate of about 50\%, and declines thereafter. Mean effort among the top fifth of the ability distribution peaks at $C\approx1.4$, an admission rate of about 25\%. The sign of the average response thus depends on both the level of competition and the group being studied. Figure~\ref{fig:industry} shows Proposition~\ref{prop:industry} and Corollary~\ref{cor:iso} for the top fifth as the admission rate falls from 40\% to 20\%. The productivity effect declines linearly in $\rho_j$ and crosses zero at $\rho^*=1-\alpha$, as equation~\eqref{eq:iso} implies when $\kappa=1$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_policies.pdf}
+  \caption{Study effort and exploration by ability. Solid lines: admission rate 40\%; dashed lines: 10\%. Vertical lines mark the corresponding cutoffs $\tau$. Parameters as in Section~\ref{sec:numerics}.}
+  \label{fig:policies}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_competition.pdf}
+  \caption{Mean effort and exploration as functions of competition $C=-\log q$, for the whole cohort and for a fixed group (the top 20\% of the ability distribution, so there is no selection).}
+  \label{fig:competition}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.6\textwidth]{figures/fig_industry.pdf}
+  \caption{Effect of competition on log productivity by industry creativity intensity $\rho_j$, top 20\% of ability, as the admission rate falls from 40\% to 20\%. The crossing point equals $\rho^*=1-\alpha$ (equation~\eqref{eq:iso} with $\kappa=1$).}
+  \label{fig:industry}
+\end{figure}
+
+\subsection{Empirical implications}\label{sec:implications}
+
+The framework yields five testable implications.
+\begin{enumerate}[label=\textbf{E\arabic*.}, leftmargin=*]
+  \item \emph{Heterogeneity by position.} Competition raises the effort of individuals predicted to clear their provincial cutoff and lowers the effort of those predicted to fall short (Proposition~\ref{prop:fav}).
+  \item \emph{Trade-off.} Within every subgroup, the effects on an effort index and on an exploration index have opposite signs (Corollary~\ref{cor:tradeoff}).
+  \item \emph{Non-linearity.} Average effort is hump-shaped in competition, so linear estimates are local to the observed range and a flexible dose--response is needed (Figure~\ref{fig:competition}).
+  \item \emph{Industry sign switch.} The effect of a city's workforce exposure to competition declines with industry creativity intensity. Under isoelastic technologies, the cross-industry slope and the individual-level effort response have opposite signs (Proposition~\ref{prop:industry} and Corollary~\ref{cor:iso}).
+  \item \emph{Entrepreneurship.} Competition lowers entrepreneurship among favorites conditional on ability and outside options. The effect loads on exploration-type traits rather than on the state-sector premium (Remark~\ref{rem:entre}).
+\end{enumerate}
+
+%======================================================================
+\section{Data}\label{sec:data}
+%======================================================================
+
+Table~\ref{tab:data} summarizes the data sources. Most are standard in research on China but require registration or licensing. Assembly is in progress.
+
+\paragraph{Competition and instruments.} For each province $p$ and exam year $t$, I collect the number of registered exam takers $N_{pt}$, bachelor-level admissions of students domiciled in $p$, $A_{pt}$, and the seats at elite (985/211) universities allocated to $p$, $S^E_{pt}$. Sources are education and admission yearbooks, provincial examination authorities, published national admission plans, and universities' archived provincial plans. Two competition measures follow: $C^B_{pt}=-\log(A_{pt}/N_{pt})$ and $C^E_{pt}=-\log(S^E_{pt}/N_{pt})$. Births $B_{pt}$ come from provincial statistical yearbooks, and province-year birth-control fines from \citet{ebenstein2010missing}. University-by-province admission plans $S_{upt}$ feed the shift-share instrument. The target sample is exam cohorts 1990--2015, i.e.\ birth cohorts 1972--1997.
+
+\paragraph{Individual outcomes.} The China Family Panel Studies (CFPS) record birthplace, childhood \emph{hukou} status (at ages 3 and 12), birth year, education, hours, earnings, employer ownership, self-employment, cognitive tests and, in recent waves, short Big Five personality scales. The China Household Finance Survey adds risk attitudes and business ownership. The Chinese General Social Survey adds occupation and attitudes. The China Labor-force Dynamics Survey adds hours and self-employment. Exactly which origin variables each survey records, and in which waves, is being verified against the questionnaires.
+
+\paragraph{Graduates.} The Peking University college graduate employment survey records students' province of origin and Gaokao performance along with first-job outcomes. The China College Student Survey \citep[used by][]{zhong2021medium,zhao2019migration} and the Beijing College Students Panel Survey follow students into work.
+
+\paragraph{Firms and innovation.} Executive biographies for listed firms often record birthplace, and they record birth year and education. The firm registry identifies founders. Patent records, matched to inventors, provide counts, citations and text-based novelty, which separates incremental from radical innovation.
+
+\paragraph{Workforce composition.} The 2000, 2010 and 2020 population censuses and the 2005 and 2015 1\% surveys give the origin composition of each city's college-educated workforce. Because students often transfer \emph{hukou} to their university's city, census \emph{hukou} province is a noisy proxy for origin. I use it only for 2000 base shares and in instruments.
+
+\paragraph{Adolescent mechanisms.} The China Education Panel Survey (grades 7 and 9 in 2013--14, with follow-ups) records study time, tutoring, anxiety, curiosity and non-cognitive scales before students sit the exam.
+
+\paragraph{Outcome indices.} To limit multiple testing, outcomes are aggregated into pre-specified indices following \citet{anderson2008multiple}. The \emph{effort index} combines weekly hours, conscientiousness, and log earnings net of education. The \emph{exploration index} combines openness, self-employment or firm founding, private-sector employment, stated risk tolerance and voluntary job mobility. The exploration index is oriented so that higher values mean less conventional choices.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Planned data sources}\label{tab:data}
+\small
+\begin{tabular}{p{3.2cm}p{5.6cm}p{5.6cm}}
+\toprule
+Use & Source & Key variables \\
+\midrule
+Competition $C_{pt}$ & Education and admission yearbooks; provincial exam authorities; national and university admission plans & Exam takers; admissions; seats by university $\times$ province \\
+Instruments & Provincial statistical yearbooks; \citet{ebenstein2010missing} & Births; birth-control fines; base-year seat shares \\
+Population ITT & CFPS, CHFS, CGSS, CLDS & Birthplace; childhood hukou; hours; earnings; sector; self-employment; Big Five; risk attitudes \\
+Graduates & PKU graduate survey; CCSS; BCSPS & Gaokao province and score; university $\times$ major; first job \\
+Firms, innovation & Executive bios; firm registry; patents & Founding; firm growth; patent novelty \\
+City composition & Censuses 2000--2020; 1\% surveys & Origin $\times$ destination shares of college-educated \\
+Mechanisms & CEPS & Study time; tutoring; curiosity; anxiety \\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{table}
+
+%======================================================================
+\section{Empirical Strategy}\label{sec:strategy}
+%======================================================================
+
+\subsection{Treatment assignment}
+
+Individual $i$ is assigned to origin province $p(i)$, defined as the province of residence or \emph{hukou} at age 12 where a survey records it, and birth province otherwise. The exam cohort is $t(i)=$ birth year $+18$. The exam province is not used because it is a choice (Remark~\ref{rem:migration}). The exam year is not used because retakes respond to competition \citep{kang2024gender}. Individual $i$'s treatment is $C_{p(i)t(i)}$.
+
+\subsection{Identifying variation}
+
+Persistent differences across provinces, such as culture, the \emph{keju} legacy, income levels and university supply, are absorbed by province fixed effects $\alpha_p$. National shocks are absorbed by cohort fixed effects $\gamma_t$. Province-specific linear trends $\lambda_p t$ absorb slow divergence. The first stage is
+\begin{equation}\label{eq:fs}
+C_{pt}=\pi_1\log B_{p,t-18}+\pi_2\log\widehat{S}_{pt}+\alpha_p+\gamma_t+\lambda_p t+u_{pt},
+\end{equation}
+with two instruments.
+
+\begin{itemize}
+  \item \emph{Cohort size} ($\log B_{p,t-18}$): births in $p$ eighteen years earlier. If quotas adjust slowly, a larger cohort means more competition.
+  \item \emph{Predicted seats}, a shift-share instrument:
+  \begin{equation}\label{eq:shiftshare}
+  \widehat{S}_{pt}=\sum_u s_{up,t_0}\,S_{ut}^{(-p)}.
+  \end{equation}
+  Here $s_{up,t_0}$ is the share of university $u$'s seats allocated to $p$ in a base year $t_0$, and $S^{(-p)}_{ut}$ is $u$'s total enrollment in year $t$ excluding province $p$. Because of home bias, provinces that host expanding universities see competition fall.
+\end{itemize}
+
+The two instruments face different threats. Cohort size may affect outcomes directly, for example through school crowding or labor-market crowding \citep{easterlin1980birth}. Seat expansion may track local booms. If both instruments identify the same coefficient, the effect is attributable to competition rather than to either channel, and the over-identification test is informative about this. Inference for the shift-share instrument follows \citet{adao2019shift} and \citet{borusyak2022quasi}. Instrument strength is assessed with the effective $F$ statistic of \citet{montiel2013robust}.
+
+Admission-policy events provide further variation in event-study form: the 2008 cooperation plan, the targeted plans from 2012, and the post-2014 exam reforms. The exam reforms change the content of the exam rather than its intensity, so they offer a separate test of the exploration channel.
+
+\subsection{Population intention-to-treat}
+
+The main specification uses all members of each birth cohort, not only college graduates. Let $\widehat{P}_i$ be a predicted probability of admission, built from pre-determined characteristics such as parental education, childhood \emph{hukou} type and birth order, and let $T_1,T_2,T_3$ be its terciles. For each tercile $k$,
+\begin{equation}\label{eq:itt}
+Y_i=\beta_k\,C_{p(i)t(i)}+\alpha^k_{p(i)}+\gamma^k_{t(i)}+\lambda^k_{p(i)}t(i)+\theta^k_{d(i)s}+X_i'\delta^k+\varepsilon_i,\qquad i\in T_k,
+\end{equation}
+with $C$ instrumented by equation~\eqref{eq:fs}. Estimating tercile by tercile is equivalent to a pooled model in which every fixed effect, trend and instrument is interacted with tercile indicators. Following implication E1, $\beta_3$, for those likely to clear the cutoff, and $\beta_1$, for those unlikely to, may have opposite signs. To avoid endogenous stratification, $\widehat{P}_i$ is cross-fitted: each person's prediction comes from a model estimated on other provinces, or on earlier cohorts \citep{abadie2018endogenous}. Current city-by-survey-year fixed effects $\theta_{d(i)s}$ absorb the labor market each person ended up in. Implication E3 is tested by replacing the linear term with indicators for bins of $C$.
+
+\subsection{Separating trait formation from selection and attainment}
+
+Competition also changes attainment and the composition of graduates (Remark~\ref{rem:selection}). Four strategies isolate trait formation.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Placebo.} Individuals predicted to leave school before senior high almost never sit the exam. If the cohort-size instrument moves their outcomes, it has a direct effect and is invalid. The placebo is implemented as an interaction with predicted senior-high completion, because actual completion is itself an outcome.
+  \item \emph{Non-admitted exam takers.} Effects among senior-high graduates who did not enter college cannot reflect college selection. They point to formation in high school.
+  \item \emph{Mediation.} Controlled direct effects that hold attainment fixed are estimated by sequential g-estimation \citep{acharya2016explaining}, rather than by adding education as a control.
+  \item \emph{Graduates.} Within university $\times$ major $\times$ entry-year cells, graduates from different provinces and cohorts received the same college treatment. Controlling for provincial rank absorbs the selection margin, and sensitivity to unobserved selection is bounded following \citet{oster2019unobservable}.
+\end{enumerate}
+Implication E5 is tested by asking whether the competition effect on entrepreneurship survives conditioning on ability proxies, varies with the state-sector premium, or is mediated by the exploration index (Remark~\ref{rem:entre}).
+
+\subsection{Migration}\label{sec:migration}
+
+Migration operates at three margins, and the design handles each separately.
+\begin{itemize}
+  \item \emph{Before the exam.} Treatment is assigned by childhood residence or birthplace, an intention-to-treat. A balance test checks that the instruments do not predict family relocation while children are aged 12--17. As robustness, I drop the provinces known as destinations of exam-motivated migration and exploit the post-2012 reforms for migrant children \citep{li2023educational,wang2025education}.
+  \item \emph{At college.} Origin comes from surveys that record it directly, not from census \emph{hukou}. Out-of-province enrollment is treated as an outcome.
+  \item \emph{After graduation.} Outcomes are measured wherever people live, net of destination-by-year fixed effects. Migration and return are treated as outcomes. Attrition and out-of-sample moves are addressed with bounds \citep{lee2009training}.
+\end{itemize}
+
+\subsection{Aggregate effects}
+
+Growth effects occur where graduates work. City $c$'s exposure is
+\begin{equation}\label{eq:exposure}
+E_{ct}=\sum_p\omega_{cp,t}\,\bar{C}_{pt},
+\end{equation}
+where $\omega_{cp,t}$ is the share of $c$'s college-educated workforce originating in $p$, and $\bar{C}_{pt}$ is the cohort-weighted competition faced by that origin group. Following \citet{card2001immigrant}, $\omega$ is instrumented with 2000 origin--destination shares scaled by national graduate outflows from each origin, and $\bar{C}$ with equation~\eqref{eq:fs}. In the spirit of \citet{rajan1998financial} and \citet{che2018human}, the main test is
+\begin{equation}\label{eq:rz}
+Y_{cjt}=\phi\,(E_{ct}\times\rho_j)+\mu_{ct}+\nu_{jt}+\varepsilon_{cjt}.
+\end{equation}
+$Y$ is total factor productivity, firm entry, or patenting (total and radical) in city $c$, industry $j$ and year $t$. $\rho_j$ measures industry creativity intensity, constructed from task content. City-by-year fixed effects absorb everything about the city, including its overall skill level. Implication E4 predicts $\phi<0$ if competition raises the effort of the graduate workforce, and Corollary~\ref{cor:iso} predicts $\operatorname{sign}(\phi)=-\operatorname{sign}(\beta^{\text{effort}})$. Controlling for the college-educated share and the university-tier mix ensures that $E_{ct}$ captures the composition of traits rather than the quantity of skill.
+
+For origin provinces, growth combines the production of human capital with its net outflow \citep{yang2024spatial,shen2024education}. I estimate the effect of competition on graduate out-migration and return directly and report the decomposition, rather than reading an origin-level growth regression as a trait effect.
+
+\subsection{Inference and threats}
+
+With 31 provinces, inference uses the wild cluster bootstrap \citep{cameron2008bootstrap}, together with shift-share-robust standard errors. Remaining threats and responses:
+\begin{itemize}
+  \item \emph{Quota responsiveness.} If authorities raise quotas when cohorts grow, the first stage weakens but the instrument remains valid. Responsiveness is reported directly.
+  \item \emph{Exam content.} Several provinces set their own papers from the mid-2000s until the return to national papers. Paper-type-by-year fixed effects absorb this.
+  \item \emph{Coincident policies.} Province-specific trends, event-study pre-trends and leave-one-province-out estimates address coincident policies.
+  \item \emph{Heterogeneity.} Effects are reported by gender, given evidence of gendered responses to exam pressure and failure \citep{cai2019gender,kang2024gender}, by rural or urban \emph{hukou}, and by historical \emph{keju} intensity \citep{chen2020long}.
+\end{itemize}
+
+%======================================================================
+\section{Planned Analyses}\label{sec:planned}
+%======================================================================
+
+The indices, heterogeneity splits and specifications above will be pre-registered before outcome data are analyzed. Tables~\ref{tab:fs} and~\ref{tab:itt} show the shells of the two core tables. No estimates are reported in this draft. The estimation code has been tested on synthetic data with a known treatment effect and an endogenous province-year shock. In that test, the instrumental-variable estimator recovers the effect within sampling error, while ordinary least squares does not. The test is documented with the replication files.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{First stage: competition on cohort size and predicted seats (shell)}\label{tab:fs}
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{$C^B_{pt}$ (bachelor)} & \multicolumn{2}{c}{$C^E_{pt}$ (elite)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & (1) & (2) & (3) & (4) \\
+\midrule
+$\log B_{p,t-18}$ & --- & --- & --- & --- \\
+$\log \widehat{S}_{pt}$ & --- & --- & --- & --- \\
+\midrule
+Province, cohort FE & \checkmark & \checkmark & \checkmark & \checkmark \\
+Province trends & & \checkmark & & \checkmark \\
+Effective $F$ & --- & --- & --- & --- \\
+Over-identification $p$ & --- & --- & --- & --- \\
+Province--cohorts & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Competition and adult outcomes, population ITT (shell)}\label{tab:itt}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+ & Effort & Exploration & Weekly & Self- & State & \\
+ & index & index & hours & employed & sector & Openness \\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+$C\times$ low $\widehat{P}$ & --- & --- & --- & --- & --- & --- \\
+$C\times$ middle $\widehat{P}$ & --- & --- & --- & --- & --- & --- \\
+$C\times$ high $\widehat{P}$ & --- & --- & --- & --- & --- & --- \\
+\midrule
+Placebo: $C\times$ predicted no senior high & --- & --- & --- & --- & --- & --- \\
+Model prediction (high $\widehat{P}$) & $+$ & $-$ & $+$ & $-$ & $+$ & $-$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Notes: IV estimates of equation~\eqref{eq:itt}. All columns include province, cohort and current-city-by-survey-year fixed effects and province trends. Standard errors by wild cluster bootstrap at the province level.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+%======================================================================
+\section{Conclusion}\label{sec:conclusion}
+%======================================================================
+
+The Gaokao's provincial quotas create large, shifting differences in how hard Chinese students must compete for university seats. A tournament model in which students divide time between exam drill and exploration predicts that competition makes some students more diligent and less exploratory and discourages others. The net effect on growth depends on where the resulting workers are employed and on how creativity-intensive their industries are. The empirical design isolates within-province changes in competition, measures outcomes for whole cohorts, assigns treatment before any exam-motivated move, and locates aggregate effects where graduates work.
+
+The next steps are, in order: assembling the province-by-cohort competition panel and the two instruments; estimating the first stage; and pre-registering the outcome indices before estimating equation~\eqref{eq:itt}.
+
+\newpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\newpage
+\appendix
+
+%======================================================================
+\section{Proofs}\label{app:proofs}
+%======================================================================
+
+\paragraph{Proof of Lemma~\ref{lem:policy}.}
+For fixed $d$, the function $z\mapsto b\psi(z)-c(d+z)$ is strictly concave. Its derivative tends to $+\infty$ as $z\to0^+$ and is eventually negative, so it has a unique interior maximizer $z^*(d)$ with $b\psi'(z^*)=c'(d+z^*)$. Implicit differentiation gives $z^{*\prime}(d)=-c''/(c''+b|\psi''|)\in(-1,0)$. By the envelope theorem $K'(d)=c'(d+z^*(d))$, and differentiating again gives $K''(d)=c''(1+z^{*\prime})=\bigl[1/c''+1/(b|\psi''|)\bigr]^{-1}$.
+
+The reduced objective is $W(d)=V[1-G(\tau-a-d)]-K(d)$, with $W''(d)=-Vg'(\tau-a-d)-K''(d)<0$ by Assumption~\ref{as:noise}. Since $W'(d)\le V g(0)-K'(d)$ and $K'(d)\to\infty$, $W$ has a unique maximizer $d^*\ge0$. Because $W'$ is strictly decreasing, $d^*>0$ if and only if $W'(0)=Vg(\tau-a)-c'(z^*(0))>0$. Here $z^*(0)=z_0$, so the condition is $Vg(\tau-a)>M_0$.
+
+If $d^*>0$, the first-order conditions give $c'(e^*)=Vg(\tau-a-d^*)=M$ and $b\psi'(z^*)=c'(e^*)=M$. If $d^*=0$, then $e^*=z^*=z_0$, so $c'(e^*)=b\psi'(z^*)=M_0\ge M$. In both cases equation~\eqref{eq:policy} holds. Monotonicity follows because $c'$ is increasing and $\psi'$ is decreasing. \qed
+
+\paragraph{Proof of Lemma~\ref{lem:cutoff}.}
+Let $x^*(a,\tau)=\tau-a-d^*(a,\tau)$. Where $d^*>0$, implicit differentiation of $Vg(\tau-a-d)=K'(d)$ gives
+\[
+\frac{\partial d^*}{\partial\tau}=\frac{Vg'(x^*)}{Vg'(x^*)+K''(d^*)}.
+\]
+The denominator is positive by Assumption~\ref{as:noise}. Hence $\partial x^*/\partial\tau=1-\partial d^*/\partial\tau=K''/(Vg'+K'')>0$. Where $d^*=0$ on an open set, $\partial x^*/\partial\tau=1$. The admitted share $Q(\tau)=\int[1-G(x^*(a,\tau))]\,dF(a)$ is therefore continuous and strictly decreasing. Because $d^*$ is bounded above by $c'^{-1}(Vg(0))$, $Q(\tau)\to1$ as $\tau\to-\infty$ and $Q(\tau)\to0$ as $\tau\to\infty$. So $Q(\tau)=q$ has a unique solution, which is strictly decreasing in $q$. \qed
+
+\paragraph{Proof of Proposition~\ref{prop:fav}.}
+By Lemma~\ref{lem:cutoff}, $d\tau/dC>0$. For $d^*>0$, the sign of $\partial d^*/\partial\tau$ equals the sign of $g'(x^*)$, which is positive for favorites ($x^*<0$) and negative for underdogs ($x^*>0$) by Assumption~\ref{as:prim}. Total effort satisfies $de^*/dd^*=1+z^{*\prime}\in(0,1)$, and exploration satisfies $dz^*/dd^*=z^{*\prime}<0$, giving the stated signs. If $Vg(\tau-a)<M_0$, then $d^*=0$ in a neighborhood of $\tau$ and choices are locally constant. \qed
+
+\paragraph{Proof of Corollary~\ref{cor:tradeoff}.}
+Immediate from equation~\eqref{eq:policy}: $e^*$ and $z^*$ are weakly increasing and weakly decreasing functions of the same scalar $\max\{M,M_0\}$. \qed
+
+\paragraph{Proof of Proposition~\ref{prop:industry}.}
+From equation~\eqref{eq:prod}, $\partial\E[\log y_j]/\partial C=(1-\rho_j)A+\rho_jB$, where $A=\E[\partial\log h(e^*)/\partial C]$ and $B=\E[\partial\log\psi(z^*)/\partial C]$. For favorites with $d^*>0$, Proposition~\ref{prop:fav} gives $A>0>B$. The expression is linear in $\rho_j$ with slope $B-A<0$, equals $A>0$ at $\rho_j=0$ and $B<0$ at $\rho_j=1$, and vanishes at $\rho^*=A/(A-B)\in(0,1)$. \qed
+
+\paragraph{Proof of Corollary~\ref{cor:iso}.}
+With $c'(e)=e^\kappa$ and $\psi'(z)=z^{\alpha-1}$, equation~\eqref{eq:policy} gives $\log e^*=\kappa^{-1}\log m$ and $\log z^*=-(1-\alpha)^{-1}\log(m/b)$, where $m\equiv\max\{M,M_0\}$. Hence $\log\psi(z^*)=\alpha\log z^*-\log\alpha$. Both $\log e^*$ and $\log\psi(z^*)$ are affine in $\log m$, with slopes $1/\kappa$ and $-\alpha/(1-\alpha)$. For any change, including moves into or out of the corner, $\Delta\log\psi(z^*)=-\frac{\alpha\kappa}{1-\alpha}\Delta\log e^*$. Substituting into equation~\eqref{eq:prod} with $h(e)=e$ gives $\Delta\log y_j=\Delta\log e^*\,[1-\rho_j(1+\alpha\kappa/(1-\alpha))]=(1-\rho_j/\rho^*)\Delta\log e^*$. Taking expectations over any group gives equation~\eqref{eq:iso}. \qed
+
+%======================================================================
+\section{Numerical Implementation}\label{app:numerics}
+%======================================================================
+
+The code is in \texttt{code/model\_simulation.py}. Ability is integrated with 80-node Gauss--Hermite quadrature. For each student, the fixed point $d=D(Vg(\tau-a-d))$ is solved by bracketing. Here $D(M)$ is the drill policy implied by equation~\eqref{eq:policy}, and the fixed point is unique under Assumption~\ref{as:noise}. The cutoff $\tau(q)$ is then solved by bracketing on the admitted share. Under the isoelastic forms with $\kappa\ge1$, $\inf_d K''(d)$ is attained at $d=0$. Assumption~\ref{as:noise} therefore reduces to $V\sup|g'|\,D'(M_0)<1$, where $D'(M)=\kappa^{-1}M^{1/\kappa-1}+(1-\alpha)^{-1}b^{1/(1-\alpha)}M^{-1/(1-\alpha)-1}$. The value is 0.59 at the baseline parameters and below one for every $\alpha$ used in Figure~\ref{fig:industry}. The numerical crossing points in Figure~\ref{fig:industry} match the closed form $\rho^*=(1-\alpha)/(1-\alpha+\alpha\kappa)$ to machine precision.
+
+\end{document}

@@ -1,0 +1,19 @@
+# Licensed or bulky data never goes in git
+data/raw/
+data/derived/
+data/synthetic/
+results/
+
+# LaTeX build artifacts (main.pdf is kept)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.toc
+
+__pycache__/
+*.pyc
