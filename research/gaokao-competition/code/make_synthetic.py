@@ -38,6 +38,13 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=Path("data/synthetic"))
     ap.add_argument("--seed", type=int, default=20261105)
+    ap.add_argument(
+        "--direct-cohort-effect",
+        type=float,
+        default=0.0,
+        help="effect of log cohort size on everyone's effort, i.e. a violation "
+        "of the cohort-size exclusion restriction (default 0: valid instrument)",
+    )
     args = ap.parse_args()
     rng = np.random.default_rng(args.seed)
     raw = args.out / "raw"
@@ -115,7 +122,9 @@ def main() -> None:
     beta = (-0.4 + 0.8 * norm.cdf((s - s.mean()) / s.std())) * senior_high
     nu_it = nu[pi, ti]
     trend = 0.02 * (YEARS[ti] - 1990)
-    effort = beta * Cit + prov_fe[pi] + trend + 0.5 * nu_it + 0.3 * a + rng.normal(0, 1, n)
+    logB = np.log(births["births"].to_numpy()).reshape(N_PROV, len(YEARS))
+    direct = args.direct_cohort_effect * (logB[pi, ti] - logB.mean())
+    effort = beta * Cit + prov_fe[pi] + trend + 0.5 * nu_it + direct + 0.3 * a + rng.normal(0, 1, n)
     explore = -beta * Cit + prov_fe2[pi] - 0.5 * nu_it + rng.normal(0, 1, n)
 
     own_city = 2 * pi + rng.binomial(1, 0.5, n)

@@ -64,7 +64,7 @@ This paper makes two contributions. The first is a simple tournament model that 
 The second contribution is an empirical design that addresses the three problems above.
 \begin{itemize}
   \item Province and cohort fixed effects absorb persistent culture. Identification comes from within-province changes in competition driven by two shocks with different threats to validity: the size of the birth cohort reaching age eighteen, and shift-share variation in the supply of university seats. Several admission-policy events supplement them. If the two instruments yield the same estimate, the effect runs through competition itself rather than through cohort size or local universities as such.
-  \item Outcomes are measured for entire birth cohorts, not only for graduates. Treatment effects are allowed to differ by predicted position relative to the cutoff, as the model requires. People who never sat the exam provide a placebo.
+  \item Outcomes are measured for entire birth cohorts, not only for graduates. Treatment effects are allowed to differ by predicted position relative to the cutoff, as the model requires. The model's sharpest prediction concerns favorites relative to underdogs in the same contest, so it can be tested within province--cohort cells. This absorbs any shock common to a cohort, including direct effects of cohort size. People who never sat the exam provide a placebo.
   \item Treatment is assigned by pre-determined residence, which neutralizes exam-motivated migration. Aggregate effects are measured with a city-by-industry design that weights each city's workforce by its graduates' origins.
 \end{itemize}
 
@@ -235,7 +235,7 @@ The framework yields five testable implications.
 
 Table~\ref{tab:data} summarizes the data sources. Most are standard in research on China but require registration or licensing. Assembly is in progress.
 
-\paragraph{Competition and instruments.} For each province $p$ and exam year $t$, I collect the number of registered exam takers $N_{pt}$, bachelor-level admissions of students domiciled in $p$, $A_{pt}$, and the seats at elite (985/211) universities allocated to $p$, $S^E_{pt}$. Sources are education and admission yearbooks, provincial examination authorities, published national admission plans, and universities' archived provincial plans. Two competition measures follow: $C^B_{pt}=-\log(A_{pt}/N_{pt})$ and $C^E_{pt}=-\log(S^E_{pt}/N_{pt})$. Births $B_{pt}$ come from provincial statistical yearbooks, and province-year birth-control fines from \citet{ebenstein2010missing}. University-by-province admission plans $S_{upt}$ feed the shift-share instrument. The target sample is exam cohorts 1990--2015, i.e.\ birth cohorts 1972--1997.
+\paragraph{Competition and instruments.} For each province $p$ and exam year $t$, I collect the number of registered exam takers $N_{pt}$, bachelor-level admissions of students domiciled in $p$, $A_{pt}$, and the seats at elite (985/211) universities allocated to $p$, $S^E_{pt}$. The main sources are provincial examination authorities, Ministry of Education releases, education yearbooks, and universities' archived provincial plans. Two measurement issues need care. First, many recent provincial counts of exam registrants are all-inclusive: they include vocational single-track and other non-standard candidates, which breaks comparability over time. I harmonize on regular Gaokao takers. Second, provincial enrollment counts in yearbooks usually refer to universities \emph{located} in a province rather than to students \emph{from} it, and quotas are transferred across provinces. I therefore build admissions by student origin, either from examination-authority releases or bottom-up as the sum of universities' plans for the province. The bottom-up construction is the default for elite seats. Two competition measures follow: $C^B_{pt}=-\log(A_{pt}/N_{pt})$ and $C^E_{pt}=-\log(S^E_{pt}/N_{pt})$. Births $B_{pt}$ come from provincial statistical yearbooks, and province-year birth-control fines from \citet{ebenstein2010missing}. University-by-province admission plans $S_{upt}$ feed the shift-share instrument. The target sample is exam cohorts 1990--2015, i.e.\ birth cohorts 1972--1997.
 
 \paragraph{Individual outcomes.} The China Family Panel Studies (CFPS) record birthplace, childhood \emph{hukou} status (at ages 3 and 12), birth year, education, hours, earnings, employer ownership, self-employment, cognitive tests and, in recent waves, short Big Five personality scales. The China Household Finance Survey adds risk attitudes and business ownership. The Chinese General Social Survey adds occupation and attitudes. The China Labor-force Dynamics Survey adds hours and self-employment. Exactly which origin variables each survey records, and in which waves, is being verified against the questionnaires.
 
@@ -258,7 +258,7 @@ Table~\ref{tab:data} summarizes the data sources. Most are standard in research 
 \toprule
 Use & Source & Key variables \\
 \midrule
-Competition $C_{pt}$ & Education and admission yearbooks; provincial exam authorities; national and university admission plans & Exam takers; admissions; seats by university $\times$ province \\
+Competition $C_{pt}$ & Provincial exam authorities; MoE releases; education yearbooks; university admission plans & Regular exam takers; admissions by student origin; seats by university $\times$ province \\
 Instruments & Provincial statistical yearbooks; \citet{ebenstein2010missing} & Births; birth-control fines; base-year seat shares \\
 Population ITT & CFPS, CHFS, CGSS, CLDS & Birthplace; childhood hukou; hours; earnings; sector; self-employment; Big Five; risk attitudes \\
 Graduates & PKU graduate survey; CCSS; BCSPS & Gaokao province and score; university $\times$ major; first job \\
@@ -307,6 +307,12 @@ Y_i=\beta_k\,C_{p(i)t(i)}+\alpha^k_{p(i)}+\gamma^k_{t(i)}+\lambda^k_{p(i)}t(i)+\
 \end{equation}
 with $C$ instrumented by equation~\eqref{eq:fs}. Estimating tercile by tercile is equivalent to a pooled model in which every fixed effect, trend and instrument is interacted with tercile indicators. Following implication E1, $\beta_3$, for those likely to clear the cutoff, and $\beta_1$, for those unlikely to, may have opposite signs. To avoid endogenous stratification, $\widehat{P}_i$ is cross-fitted: each person's prediction comes from a model estimated on other provinces, or on earlier cohorts \citep{abadie2018endogenous}. Current city-by-survey-year fixed effects $\theta_{d(i)s}$ absorb the labor market each person ended up in. Implication E3 is tested by replacing the linear term with indicators for bins of $C$.
 
+Proposition~\ref{prop:fav} concerns favorites relative to underdogs within the same contest, and that comparison can be made within province--cohort cells. Pooling the top and bottom terciles, with $H_i=\mathbf{1}[\widehat{P}_i\in T_3]$, I estimate
+\begin{equation}\label{eq:contrast}
+Y_i=\Delta\,C_{p(i)t(i)}H_i+\mu_{p(i)t(i)}+\alpha^{H}_{p(i)}+\gamma^{H}_{t(i)}+\lambda^{H}_{p(i)}t(i)+\theta_{d(i)s}+\varepsilon_i,
+\end{equation}
+where $\mu_{pt}$ are province-by-cohort fixed effects and the superscript $H$ denotes effects specific to favorites or underdogs. The main effect of competition is absorbed, but $\Delta=\beta_3-\beta_1$ is identified. The province-by-cohort effects absorb \emph{every} shock common to a cohort, including the direct effects of cohort size on school and labor-market crowding that threaten the cohort-size instrument \citep{easterlin1980birth}. Identification therefore requires only that such shocks affect favorites and underdogs equally. $C H_i$ is instrumented by the instruments interacted with $H_i$. Ordinary least squares is also reported, since it is consistent when the endogenous component of competition affects both groups equally. Implication E1 predicts $\Delta>0$ for the effort index and $\Delta<0$ for the exploration index.
+
 \subsection{Separating trait formation from selection and attainment}
 
 Competition also changes attainment and the composition of graduates (Remark~\ref{rem:selection}). Four strategies isolate trait formation.
@@ -343,7 +349,7 @@ For origin provinces, growth combines the production of human capital with its n
 
 \subsection{Inference and threats}
 
-With 31 provinces, inference uses the wild cluster bootstrap \citep{cameron2008bootstrap}, together with shift-share-robust standard errors. Remaining threats and responses:
+With 31 provinces, inference uses the wild cluster bootstrap \citep{cameron2008bootstrap}, together with shift-share-robust standard errors. In simulations with 25--31 province clusters, conventional cluster-robust tests reject a true null at rates that deviate from the nominal 5\% by up to 2.3 percentage points (Appendix~\ref{app:power}). Appendix~\ref{app:power} also reports minimum detectable effects as a function of respondents per province--cohort cell. Remaining threats and responses:
 \begin{itemize}
   \item \emph{Quota responsiveness.} If authorities raise quotas when cohorts grow, the first stage weakens but the instrument remains valid. Responsiveness is reported directly.
   \item \emph{Exam content.} Several provinces set their own papers from the mid-2000s until the return to national papers. Paper-type-by-year fixed effects absorb this.
@@ -355,7 +361,7 @@ With 31 provinces, inference uses the wild cluster bootstrap \citep{cameron2008b
 \section{Planned Analyses}\label{sec:planned}
 %======================================================================
 
-The indices, heterogeneity splits and specifications above will be pre-registered before outcome data are analyzed. Tables~\ref{tab:fs} and~\ref{tab:itt} show the shells of the two core tables. No estimates are reported in this draft. The estimation code has been tested on synthetic data with a known treatment effect and an endogenous province-year shock. In that test, the instrumental-variable estimator recovers the effect within sampling error, while ordinary least squares does not. The test is documented with the replication files.
+The indices, heterogeneity splits and specifications above will be pre-registered before outcome data are analyzed. Tables~\ref{tab:fs} and~\ref{tab:itt} show the shells of the two core tables. No estimates are reported in this draft. The estimation code has been tested on synthetic data with a known treatment effect and an endogenous province-year shock. In that test, the instrumental-variable estimator recovers the effect within sampling error, while ordinary least squares does not. When the synthetic data are generated with a direct effect of cohort size, an invalid instrument, the tercile-by-tercile estimates become biased. The placebo then rejects, while the within-cell contrast~\eqref{eq:contrast} is unaffected. The test is documented with the replication files.
 
 \begin{table}[t]
 \centering
@@ -386,6 +392,7 @@ Province--cohorts & --- & --- & --- & --- \\
 \begin{threeparttable}
 \caption{Competition and adult outcomes, population ITT (shell)}\label{tab:itt}
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccccc}
 \toprule
  & Effort & Exploration & Weekly & Self- & State & \\
@@ -395,13 +402,14 @@ Province--cohorts & --- & --- & --- & --- \\
 $C\times$ low $\widehat{P}$ & --- & --- & --- & --- & --- & --- \\
 $C\times$ middle $\widehat{P}$ & --- & --- & --- & --- & --- & --- \\
 $C\times$ high $\widehat{P}$ & --- & --- & --- & --- & --- & --- \\
+$C\times$(high $-$ low), cell FE & --- & --- & --- & --- & --- & --- \\
 \midrule
-Placebo: $C\times$ predicted no senior high & --- & --- & --- & --- & --- & --- \\
-Model prediction (high $\widehat{P}$) & $+$ & $-$ & $+$ & $-$ & $+$ & $-$ \\
+Placebo: births, predicted no senior high & --- & --- & --- & --- & --- & --- \\
+Model prediction (high $\widehat{P}$; contrast) & $+$ & $-$ & $+$ & $-$ & $+$ & $-$ \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
-\item Notes: IV estimates of equation~\eqref{eq:itt}. All columns include province, cohort and current-city-by-survey-year fixed effects and province trends. Standard errors by wild cluster bootstrap at the province level.
+\item Notes: The first three rows are IV estimates of equation~\eqref{eq:itt}, by tercile, with province, cohort and current-city-by-survey-year fixed effects and province trends. The fourth row is the IV estimate of equation~\eqref{eq:contrast}, with province-by-cohort fixed effects. The placebo is the reduced-form coefficient on log births in the bottom quintile of predicted senior-high completion. Standard errors by wild cluster bootstrap at the province level.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -456,5 +464,20 @@ With $c'(e)=e^\kappa$ and $\psi'(z)=z^{\alpha-1}$, equation~\eqref{eq:policy} gi
 %======================================================================
 
 The code is in \texttt{code/model\_simulation.py}. Ability is integrated with 80-node Gauss--Hermite quadrature. For each student, the fixed point $d=D(Vg(\tau-a-d))$ is solved by bracketing. Here $D(M)$ is the drill policy implied by equation~\eqref{eq:policy}, and the fixed point is unique under Assumption~\ref{as:noise}. The cutoff $\tau(q)$ is then solved by bracketing on the admitted share. Under the isoelastic forms with $\kappa\ge1$, $\inf_d K''(d)$ is attained at $d=0$. Assumption~\ref{as:noise} therefore reduces to $V\sup|g'|\,D'(M_0)<1$, where $D'(M)=\kappa^{-1}M^{1/\kappa-1}+(1-\alpha)^{-1}b^{1/(1-\alpha)}M^{-1/(1-\alpha)-1}$. The value is 0.59 at the baseline parameters and below one for every $\alpha$ used in Figure~\ref{fig:industry}. The numerical crossing points in Figure~\ref{fig:industry} match the closed form $\rho^*=(1-\alpha)/(1-\alpha+\alpha\kappa)$ to machine precision.
+
+%======================================================================
+\section{Power}\label{app:power}
+%======================================================================
+
+Competition varies only across province--cohort cells, so precision depends on four things: the number of cells, the respondents per cell, the share of outcome variance due to province--cohort shocks (the intraclass correlation, ICC), and the serial correlation of those shocks and of the identifying variation. The simulation in \texttt{code/power.py} works on cell means. It takes 26 cohorts and 25 or 31 provinces. Competition is the instrument-driven component, assuming a strong first stage. Its residual after province and cohort fixed effects and province trends is rescaled to unit variance. Shocks and identifying variation follow AR(1) processes within province. Tests use province-clustered standard errors with $t(P-1)$ critical values. Minimum detectable effects (MDEs) are for a 5\% two-sided test with 80\% power, in outcome standard deviations per standard deviation of the identifying variation in competition. Dividing by the residual standard deviation of instrumented competition, which the first stage will reveal, converts them to effects per unit of $C$. Expressed per standard deviation of \emph{total} residual competition, the MDE is larger by a factor equal to the inverse square root of the first-stage partial $R^2$.
+
+Figure~\ref{fig:power} shows the results for 25 provinces and serial correlation 0.5. Survey samples such as the CFPS provide on the order of tens of respondents per province--cohort cell. With 40 respondents per cell and an ICC of 0.01, the MDE for the effect within one tercile is 0.035 standard deviations per standard deviation of identifying variation. For the within-cell contrast of favorites and underdogs, equation~\eqref{eq:contrast}, it is 0.045. The contrast is not more precise at survey sample sizes: it is a difference of two noisy tercile means, and the province--cohort shock it removes is a small part of the noise. The contrast's target is larger, though. When favorites and underdogs respond in opposite directions, as Proposition~\ref{prop:fav} predicts, $\Delta$ is roughly the sum of the two effects. Its advantage is robustness to cohort-level confounders rather than precision. With census-scale cells of several hundred respondents, the province--cohort shock dominates and the contrast also becomes the more precise estimator. These calculations argue for pooling surveys, and for census microdata wherever outcomes such as hours, self-employment and sector are available. Which origin variables the census waves record must be checked first.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_power.pdf}
+  \caption{Minimum detectable effects (5\% two-sided, 80\% power), in outcome standard deviations per standard deviation of the identifying variation in competition. Twenty-five provinces, 26 cohorts, serial correlation 0.5, province-clustered inference. Left: effect within one tercile. Right: within-cell contrast of favorites and underdogs, equation~\eqref{eq:contrast}. Based on 2,000 replications per point.}
+  \label{fig:power}
+\end{figure}
 
 \end{document}

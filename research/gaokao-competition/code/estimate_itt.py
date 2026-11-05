@@ -14,7 +14,9 @@ Steps
   5. IV within each tercile: outcome on C, instrumented by (Z1, Z2), with
      province, cohort and current-city x survey-year fixed effects, province
      trends, and standard errors clustered by origin province.
-  6. Placebo: reduced form of outcomes on the cohort-size instrument among
+  6. Within-cell contrast of favorites and underdogs (T3 - T1), with
+     province x cohort fixed effects (paper, equation 8).
+  7. Placebo: reduced form of outcomes on the cohort-size instrument among
      people predicted not to reach senior high.
 
 Usage:
@@ -130,6 +132,41 @@ def iv_by_tercile(df: pd.DataFrame, y: str, treatment: str, trends: list[str]):
     return pd.DataFrame(rows).assign(outcome=y)
 
 
+def contrast_favorites(df: pd.DataFrame, y: str, treatment: str, trends: list[str]):
+    """Within-cell contrast of favorites (T3) and underdogs (T1).
+
+    Province x cohort fixed effects absorb every shock common to a cohort,
+    such as direct cohort-size effects on schools or labor markets. The
+    contrast is identified from within-province changes in competition
+    interacted with the favorite indicator. Tercile-specific province and
+    cohort effects and tercile-specific province trends are included.
+    Reports IV, with instruments x favorite, and OLS. OLS is consistent if
+    the endogenous part of competition affects both groups equally.
+    """
+    sub = df[df["tercile"].isin([1, 3])].copy()
+    hi = (sub["tercile"] == 3).astype(float)
+    sub["C_x_fav"] = sub[treatment] * hi
+    zs = []
+    for z in INSTRUMENTS:
+        sub[f"{z}_x_fav"] = sub[z] * hi
+        zs.append(f"{z}_x_fav")
+    trend_fav = []
+    for t in trends:
+        sub[f"{t}_x_fav"] = sub[t] * hi
+        trend_fav.append(f"{t}_x_fav")
+    exog = " + ".join(trend_fav) if trend_fav else "1"
+    fe = "origin_province^exam_year + tercile^origin_province + tercile^exam_year + current_city^survey_year"
+    out = []
+    for label, fml in (
+        ("IV", f"{y} ~ {exog} | {fe} | C_x_fav ~ {' + '.join(zs)}"),
+        ("OLS", f"{y} ~ C_x_fav + {exog} | {fe}"),
+    ):
+        fit = pf.feols(fml, data=sub, vcov={"CRV1": "origin_province"})
+        r = fit.tidy().loc["C_x_fav", ["Estimate", "Std. Error", "Pr(>|t|)"]]
+        out.append(r.rename(f"{label}: {treatment} x (T3 - T1)"))
+    return pd.DataFrame(out).assign(outcome=y)
+
+
 def placebo(df: pd.DataFrame, y: str, trends: list[str], low_hs: pd.Series):
     sub = df[low_hs].copy()
     exog = " + ".join(INSTRUMENTS + trends)
@@ -182,6 +219,10 @@ def main() -> None:
     iv = pd.concat([iv_by_tercile(df, y, args.treatment, trends) for y in outcomes])
     iv.to_csv(args.out / f"itt_iv_{args.treatment}.csv")
     print("\nIV by tercile of predicted admission probability\n", iv.round(4).to_string())
+
+    ct = pd.concat([contrast_favorites(df, y, args.treatment, trends) for y in outcomes])
+    ct.to_csv(args.out / f"contrast_T3_T1_{args.treatment}.csv")
+    print("\nWithin-cell contrast, favorites minus underdogs\n", ct.round(4).to_string())
 
     if "senior_high" in df.columns:
         df["p_hs"] = crossfit_probability(df, "senior_high")
