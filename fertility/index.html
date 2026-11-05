@@ -201,6 +201,7 @@
     .legend li { display: flex; align-items: center; gap: 7px; }
     .legend svg { overflow: visible; }
     .chart { position: relative; width: 100%; }
+    #multiples, #change { overflow-anchor: none; }
     .chart svg { display: block; overflow: visible; }
 
     .multiples {
@@ -777,7 +778,10 @@
         ], e.clientX, e.clientY);
       });
       hit.addEventListener('pointerleave', function () { setHover(null); mark.setAttribute('visibility', 'hidden'); hideTip(); });
-      hit.addEventListener('click', function (e) { var p = pick(e); select(p.c.iso === state.sel ? '' : p.c.iso); });
+      hit.addEventListener('click', function (e) {
+        var c = hov || pick(e).c; // the line the tooltip names, not a fresh pick from rounded click coordinates
+        select(c.iso === state.sel ? '' : c.iso);
+      });
       hit.style.cursor = 'pointer';
     }
 
@@ -857,9 +861,11 @@
         var th = document.createElement('th'); th.scope = 'col';
         if (sort.id === col.id) th.setAttribute('aria-sort', sort.dir > 0 ? 'ascending' : 'descending');
         var b = document.createElement('button'); b.type = 'button'; b.textContent = col.label;
+        b.setAttribute('data-col', col.id);
         b.addEventListener('click', function () {
           if (sort.id === col.id) sort.dir = -sort.dir; else { sort.id = col.id; sort.dir = col.id === 'name' ? 1 : -1; }
           renderTable();
+          tbl.querySelector('th button[data-col="' + col.id + '"]').focus();
         });
         th.appendChild(b); hr.appendChild(th);
       });
@@ -895,26 +901,34 @@
       state.sel = iso;
       document.getElementById('sel').value = iso;
       document.getElementById('clear').hidden = !iso;
-      renderMultiples(); renderChange(); renderTable();
+      hideTip();
+      hold('multiples', renderMultiples); hold('change', renderChange); renderTable();
       if (focusIso) {
         // the dumbbell was rebuilt; give keyboard focus back to the row that was activated
         var row = document.querySelector('#change .row[data-iso="' + focusIso + '"]');
         if (row) row.focus({ preventScroll: true });
       }
     }
-    function renderAll() { hideTip(); renderTrend(); renderMultiples(); renderChange(); }
+    // Rebuild a chart without letting the page shrink in between (that made the page jump on select).
+    function hold(id, fn) {
+      var el = document.getElementById(id);
+      el.style.minHeight = el.offsetHeight + 'px';
+      fn();
+      el.style.minHeight = '';
+    }
+    function renderAll() { hideTip(); hold('trend', renderTrend); hold('multiples', renderMultiples); hold('change', renderChange); }
 
     renderStatic();
     renderAll();
     renderTable();
 
     document.getElementById('sel').addEventListener('change', function (e) { select(e.target.value); });
-    document.getElementById('clear').addEventListener('click', function () { select(''); });
+    document.getElementById('clear').addEventListener('click', function () { select(''); document.getElementById('sel').focus(); });
     Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
       b.addEventListener('click', function () {
         state.scale = b.getAttribute('data-scale');
         Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-        renderMultiples();
+        hold('multiples', renderMultiples);
       });
     });
     var lastW = document.querySelector('.page').clientWidth, raf = 0;
