@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Section Widget (Google Sites Embed)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #142130;
+      --muted: #4A5A6A;
+      --accent: #1D4E89;
+      --sky: #5B9BD5;
+      --rule: #E2E8F0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 4px; background: #FFFFFF; color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px; line-height: 1.68;
+    }
+    h2 {
+      font-family: 'Newsreader', Georgia, serif; font-size: 20px; font-weight: 600;
+      margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--rule);
+    }
+    ol { list-style: none; margin: 0; padding: 0; }
+    li { padding: 18px 0; border-bottom: 1px solid var(--rule); }
+    li:first-child { padding-top: 4px; }
+    li:last-child { border-bottom: 0; }
+    .title { font-family: 'Newsreader', Georgia, serif; font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+    .year { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+    .pres {
+      margin: 6px 0 8px; padding-left: 12px; border-left: 2px solid var(--sky);
+      font-size: 14px; color: var(--muted); line-height: 1.55;
+    }
+    .pres strong { color: var(--ink); font-weight: 600; }
+    details { margin-top: 6px; }
+    summary {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 500; color: var(--accent);
+      cursor: pointer; list-style: none; user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "+"; font-weight: 600; width: 12px; display: inline-block; }
+    details[open] summary::before { content: "\2212"; }
+    .abs {
+      margin: 10px 0 4px; padding: 2px 0 2px 14px;
+      border-left: 2px solid var(--rule); max-width: 65ch; font-size: 16px; line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <h2>Working Papers</h2>
+  <ol>
+    <li>
+      <div class="title">Algorithm and the Family: What Recommendation Systems Teach About Marriage in China<span class="year">(2026)</span></div>
+      <div class="pres"><strong>Conference presentation:</strong> 13th International Conference on the Chinese Economy: Past, Present, and Future (ICCE 2026), co-hosted by Tsinghua University and Xiangtan University, China, December 2026.</div>
+      <details>
+        <summary>Abstract</summary>
+        <p class="abs">Models an engagement-maximizing recommendation platform that surfaces adverse same-sex marital outcomes, generating shared pessimism and cross-sex belief divergence that reduce marital fertility even under unchanged preferences. Empirical evidence from China links greater algorithmic platform exposure among married women to lower birth rates, with gaps widening over accumulated exposure and concentrated early in marriage.</p>
+      </details>
+    </li>
+    <li>
+      <div class="title">When the Front Door Opens: IPO Registration Reform and Where Chinese Firms Raise Capital<span class="year">(2026)</span></div>
+      <details>
+        <summary>Abstract</summary>
+        <p class="abs">Evaluates China's staggered initial public offering (IPO) registration reform on the STAR Market (2019) and ChiNext (2020), finding via difference-in-differences that completed deals in eligible high-technology industries rose by 56% once both boards opened. The expansion was driven by private equity and venture capital rounds from unlisted acquirers responding to peer IPO proceeds, while shell-reliant industries turned offshore before the 2023 Main Board rollout.</p>
+      </details>
+    </li>
+    <li>
+      <div class="title">Two Vetoes and a Wedding: Marital Contracting, Commitment Erosion, and Fertility Decline<span class="year">(2026)</span></div>
+      <details>
+        <summary>Abstract</summary>
+        <p class="abs">Models fertility as a two-stage equilibrium of marital contracting under liquidity and limited-commitment frictions followed by bilateral spousal birth consent, tested on cross-country registers and Chinese and European longitudinal panels. Over half of China's 2012–2020 fertility drop operated through declining first marriage, short-horizon births depend superadditively on joint spousal consent, childbearing erodes women's relative housework satisfaction unless buffered by marital-law protections, and family illiquidity lowers men's marriage hazards when parents lack secure state-sector jobs.</p>
+      </details>
+    </li>
+  </ol>
+</body>
+</html>

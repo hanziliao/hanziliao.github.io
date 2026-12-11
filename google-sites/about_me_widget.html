@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Me Widget (Fallback Embed)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #142130;
+      --muted: #4A5A6A;
+      --accent: #1D4E89;
+      --sky: #5B9BD5;
+      --rule: #E2E8F0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 4px; background: #FFFFFF; color: var(--ink);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 17px; line-height: 1.72;
+    }
+    h2 {
+      font-family: 'Newsreader', Georgia, serif; font-size: 20px; font-weight: 600;
+      margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--rule);
+    }
+    h3.sub-heading {
+      font-family: 'Montserrat', -apple-system, sans-serif;
+      font-size: 12px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted);
+      margin: 22px 0 8px;
+    }
+    p { margin: 0 0 12px; max-width: 65ch; }
+    ul { margin: 8px 0 0; padding-left: 20px; max-width: 65ch; }
+    li { margin-bottom: 6px; }
+    .egg-italic {
+      font-style: italic; color: inherit; cursor: pointer;
+    }
+    .egg-box { margin-top: 22px; border-top: 2px solid var(--sky); border-bottom: 1px solid var(--rule); padding: 16px 0; }
+    .egg-box[hidden], .secret[hidden] { display: none; }
+    .egg-grid { display: grid; grid-template-columns: 1fr 280px; gap: 20px; align-items: center; }
+    canvas { width: 280px; height: 176px; background: #FFF; border: 1px solid var(--rule); border-radius: 3px; cursor: crosshair; display: block; }
+    .sm {
+      margin-top: 6px; font-family: 'Montserrat', sans-serif; font-size: 12px;
+      color: var(--muted); font-variant-numeric: tabular-nums;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ctrl-btn {
+      background: none; border: 0; padding: 0; margin-left: 10px;
+      font: inherit; color: var(--accent); cursor: pointer;
+    }
+    .ctrl-btn:hover { text-decoration: underline; }
+    .secret { margin: 18px 0 0; padding: 4px 0 4px 16px; border-left: 2px solid var(--sky); }
+    .secret cite { display: block; margin-top: 4px; font-family: 'Montserrat', sans-serif; font-style: normal; font-size: 13px; color: var(--muted); }
+    @media (max-width: 640px) { .egg-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h2>Something More</h2>
+  <p>
+    Before studying finance and economics, my first academic love was biology, and I earned
+    <em class="egg-italic" id="bio-btn" role="button" tabindex="0" aria-expanded="false">Second Prize in the China Biology Olympiad.</em>
+    Even today, the habits of a biology student stay with me: markets, production networks,
+    and families behave a great deal like adaptive ecosystems shaped by constraints, equilibria,
+    and quiet selection forces.
+  </p>
+
+  <h3 class="sub-heading">Favorites</h3>
+  <ul>
+    <li><strong>Sports:</strong> Archery</li>
+    <li><strong>Music:</strong> AVICII</li>
+    <li><strong>Hobbies:</strong> Travel</li>
+    <li><strong>Books:</strong> <em>Romance of the Three Kingdoms</em> (<span lang="zh-Hans">三国演义</span>)</li>
+  </ul>
+
+  <div class="egg-box" id="egg-box" hidden>
+    <div class="egg-grid">
+      <div>
+        <h2>From Ecology to Equilibrium</h2>
+        <p>
+          In evolutionary biology, the <em>Red Queen hypothesis</em> describes competitive arms
+          races in which organisms must keep adapting merely to stay in place, whereas the
+          <em>Black Queen hypothesis</em> shows how shedding costly, leaky functions onto a
+          committed provider allows an ecosystem to specialize and thrive. Both ideas travel
+          surprisingly well into economics, from market competition to production networks.
+        </p>
+        <p>Click anywhere on the petri dish to seed new cells and watch local rules settle into equilibrium.</p>
+      </div>
+      <div>
+        <canvas id="dish" width="280" height="176"></canvas>
+        <div class="sm">
+          <span id="gen">Gen 0 · 0 cells</span>
+          <span>
+            <button type="button" class="ctrl-btn" id="pause-btn">Pause</button>
+            <button type="button" class="ctrl-btn" id="seed-btn">Reseed</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <blockquote class="secret" id="secret" hidden>
+    "One day you'll leave this world behind, so live a life you will remember."
+    <cite>Tim Bergling (Avicii, 1989–2018)</cite>
+  </blockquote>
+
+  <script>
+    (function () {
+      var bioBtn = document.getElementById('bio-btn'), eggBox = document.getElementById('egg-box'),
+          dish = document.getElementById('dish'), genEl = document.getElementById('gen'),
+          pauseBtn = document.getElementById('pause-btn'), seedBtn = document.getElementById('seed-btn');
+      var W = 280, H = 176, sz = 8, rows = 22, cols = 35;
+      var grid = [], gen = 0, alive = 0, prev1 = '', prev2 = '', settled = false, running = true, timer = null, init = false;
+      function mod(n, m) { return ((n % m) + m) % m; }
+      function setup() {
+        if (init) return;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dish.width = W * dpr; dish.height = H * dpr;
+        dish.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+        init = true;
+      }
+      function stamp(r0, c0, pts) {
+        pts.forEach(function (p) { grid[mod(r0 + p[0], rows)][mod(c0 + p[1], cols)] = 1; });
+      }
+      function sig() {
+        var c = 0, out = [];
+        for (var r = 0; r < rows; r++) for (var j = 0; j < cols; j++) if (grid[r][j]) { c++; out.push(r * cols + j); }
+        alive = c; return out.join(',');
+      }
+      function draw() {
+        var x = dish.getContext('2d');
+        x.fillStyle = '#FFF'; x.fillRect(0, 0, W, H);
+        x.strokeStyle = '#EEF3F8'; x.lineWidth = 1;
+        for (var i = sz; i < W; i += sz) { x.beginPath(); x.moveTo(i + 0.5, 0); x.lineTo(i + 0.5, H); x.stroke(); }
+        for (var j = sz; j < H; j += sz) { x.beginPath(); x.moveTo(0, j + 0.5); x.lineTo(W, j + 0.5); x.stroke(); }
+        for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) if (grid[r][c]) {
+          x.fillStyle = grid[r][c] === 1 ? '#5B9BD5' : '#1D4E89';
+          x.fillRect(c * sz + 1, r * sz + 1, sz - 2, sz - 2);
+        }
+        genEl.textContent = settled ? ('Gen ' + gen + ' · Equilibrium') : ('Gen ' + gen + ' · ' + alive + ' cells');
+      }
+      function seed() {
+        setup(); grid = [];
+        for (var r = 0; r < rows; r++) { var row = []; for (var c = 0; c < cols; c++) row.push(0); grid.push(row); }
+        stamp(11, 17, [[0,0],[-1,0],[-1,1],[0,-1],[1,0]]);
+        stamp(3, 5, [[0,1],[1,2],[2,0],[2,1],[2,2]]);
+        stamp(16, 27, [[0,0],[0,1],[0,2],[1,0],[2,1]]);
+        for (var k = 0; k < 18; k++) grid[Math.floor(Math.random() * rows)][Math.floor(Math.random() * cols)] = 1;
+        gen = 0; settled = false; prev1 = sig(); prev2 = ''; draw();
+      }
+      function stop() { if (timer) { clearInterval(timer); timer = null; } }
+      function start() { stop(); if (running && !settled) timer = setInterval(step, 220); }
+      function step() {
+        var n = [];
+        for (var r = 0; r < rows; r++) {
+          var row = [];
+          for (var c = 0; c < cols; c++) {
+            var nb = 0;
+            for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++)
+              if (dr || dc) if (grid[mod(r + dr, rows)][mod(c + dc, cols)]) nb++;
+            row.push(grid[r][c] ? (nb === 2 || nb === 3 ? Math.min(grid[r][c] + 1, 5) : 0) : (nb === 3 ? 1 : 0));
+          }
+          n.push(row);
+        }
+        grid = n; gen++;
+        var s = sig();
+        if (!alive || s === prev1 || s === prev2) { settled = true; stop(); }
+        prev2 = prev1; prev1 = s; draw();
+      }
+      function toggle() {
+        var h = eggBox.hasAttribute('hidden');
+        if (h) {
+          eggBox.removeAttribute('hidden'); bioBtn.setAttribute('aria-expanded', 'true');
+          if (!grid.length) seed(); start();
+        } else {
+          eggBox.setAttribute('hidden', ''); bioBtn.setAttribute('aria-expanded', 'false'); stop();
+        }
+      }
+      bioBtn.addEventListener('click', toggle);
+      bioBtn.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      dish.addEventListener('click', function (e) {
+        if (!grid.length) seed();
+        var rc = dish.getBoundingClientRect();
+        var c = Math.floor(Math.max(0, Math.min(0.9999, (e.clientX - rc.left) / rc.width)) * cols);
+        var r = Math.floor(Math.max(0, Math.min(0.9999, (e.clientY - rc.top) / rc.height)) * rows);
+        stamp(r, c, [[0,0],[-1,0],[-1,1],[0,-1],[1,0]]);
+        settled = false; prev1 = sig(); prev2 = ''; draw(); start();
+      });
+      pauseBtn.addEventListener('click', function () {
+        running = !running; pauseBtn.textContent = running ? 'Pause' : 'Resume';
+        if (running) { if (settled) seed(); start(); } else stop();
+      });
+      seedBtn.addEventListener('click', function () { seed(); start(); });
+      var secret = document.getElementById('secret'), buf = '';
+      document.addEventListener('keydown', function (e) {
+        if (e.key && e.key.length === 1) {
+          buf = (buf + e.key.toLowerCase()).slice(-6);
+          if (buf === 'avicii') { buf = ''; secret.removeAttribute('hidden'); }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

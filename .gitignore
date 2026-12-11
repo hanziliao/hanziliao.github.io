@@ -1,0 +1,7 @@
+# Keep local source sheet music, raw un-retouched originals, and OS clutter out of public GitHub Pages repo
+audio/*.pdf
+audio/*.mid
+images/微信图片_*.jpg
+9ce28a4e194a82e2261a4d961bf583c.jpg
+.DS_Store
+Thumbs.db
